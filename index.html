@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>二手房 CRM 解决方案 · 交付总览</title>
+<link rel="stylesheet" href="assets/css/common.css">
+<style>
+  .hero{
+    position:relative;overflow:hidden;border-radius:20px;padding:46px 50px;color:#fff;
+    background:linear-gradient(120deg,#1e40af 0%,#2563eb 46%,#6d28d9 100%);
+    box-shadow:0 18px 44px rgba(37,99,235,.22);
+  }
+  .hero::before,.hero::after{content:"";position:absolute;border-radius:50%;border:1px solid rgba(255,255,255,.16)}
+  .hero::before{width:420px;height:420px;right:-90px;top:-190px;background:rgba(255,255,255,.05)}
+  .hero::after{width:260px;height:260px;right:180px;bottom:-190px;background:rgba(255,255,255,.04)}
+  .hero-inner{position:relative;z-index:2;max-width:760px}
+  .hero .pill{display:inline-flex;align-items:center;gap:8px;padding:5px 12px;border-radius:999px;background:rgba(255,255,255,.16);font-size:12px;font-weight:700;letter-spacing:.5px}
+  .hero h1{font-size:38px;line-height:1.25;margin:18px 0 12px;letter-spacing:-1px}
+  .hero p{font-size:15px;line-height:1.9;color:rgba(255,255,255,.86);margin:0 0 26px}
+  .hero-actions{display:flex;gap:12px;flex-wrap:wrap}
+  .hero-actions .btn.primary{background:#fff;color:#1d4ed8;border-color:#fff;box-shadow:0 6px 18px rgba(0,0,0,.12)}
+  .hero-actions .btn.primary:hover{background:#f1f5ff;color:#1d4ed8}
+  .hero-actions .btn.light{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.35);color:#fff}
+  .hero-actions .btn.light:hover{background:rgba(255,255,255,.22);color:#fff}
+  .hero-meta{display:flex;gap:28px;flex-wrap:wrap;margin-top:32px;padding-top:22px;border-top:1px solid rgba(255,255,255,.2)}
+  .hero-meta div span{display:block;font-size:11px;color:rgba(255,255,255,.65);letter-spacing:.8px}
+  .hero-meta div strong{font-size:17px;font-weight:800}
+  .deliver{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:34px}
+  .deliver-card{padding:26px;position:relative;transition:.2s}
+  .deliver-card:hover{transform:translateY(-3px);box-shadow:0 16px 38px rgba(15,23,42,.1)}
+  .deliver-card .num{position:absolute;right:22px;top:16px;font-size:42px;font-weight:900;color:#f1f5f9;line-height:1}
+  .deliver-card .ico{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;margin-bottom:16px}
+  .deliver-card h3{font-size:17px;margin:0 0 8px;font-weight:800}
+  .deliver-card p{color:var(--muted);font-size:13px;margin:0 0 16px;min-height:60px}
+  .deliver-card ul{margin:0 0 20px;padding-left:18px;color:var(--muted);font-size:12.5px;line-height:1.95}
+  .deliver-card .link{display:inline-flex;align-items:center;gap:6px;color:var(--primary);font-weight:700;font-size:13px}
+  .deliver-card .link:hover{gap:10px}
+  .cap-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+  .cap{display:flex;gap:13px;padding:18px;background:#fff;border:1px solid var(--border);border-radius:12px;box-shadow:var(--shadow-sm)}
+  .cap .dot{width:9px;height:9px;border-radius:50%;margin-top:7px;flex:none}
+  .cap b{display:block;font-size:14px;margin-bottom:3px}
+  .cap span{font-size:12px;color:var(--muted);line-height:1.7}
+  .steps{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-top:18px}
+  .step{padding:16px 14px;background:#fff;border:1px solid var(--border);border-radius:12px;position:relative}
+  .step .s-num{font-size:11px;font-weight:800;color:var(--primary);letter-spacing:1px}
+  .step b{display:block;margin:6px 0 4px;font-size:13px}
+  .step span{font-size:11px;color:var(--muted)}
+  .step:not(:last-child)::after{content:"→";position:absolute;right:-13px;top:50%;transform:translateY(-50%);color:#94a3b8;font-weight:800;z-index:2}
+  .note{margin-top:28px;padding:18px 22px;border-left:3px solid var(--primary);background:#fff;border-radius:0 12px 12px 0;font-size:13px;color:var(--muted);box-shadow:var(--shadow-sm)}
+  .note b{color:var(--text)}
+  @media(max-width:980px){.deliver,.cap-grid{grid-template-columns:1fr}.steps{grid-template-columns:1fr 1fr}.step:not(:last-child)::after{display:none}}
+  @media(max-width:640px){.hero{padding:32px 24px}.hero h1{font-size:28px}.steps{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="index.html">
+      <span class="brand-mark">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.8V21h14V9.8"/><path d="M9.5 21v-6.5h5V21"/></svg>
+      </span>
+      <span>栖居 CRM<small>SECOND-HAND HOUSING</small></span>
+    </a>
+    <nav class="nav">
+      <a class="active" href="index.html">方案总览</a>
+      <a href="prd.html">产品需求 PRD</a>
+      <a href="flows.html">业务流程图</a>
+      <a class="nav-cta" href="prototype.html">进入系统原型 →</a>
+    </nav>
+  </div>
+</header>
+
+<main class="container">
+  <section class="hero">
+    <div class="hero-inner">
+      <span class="pill">◆ 二手房经纪业务数字化解决方案 v1.0</span>
+      <h1>从房源到成交，一套系统管住全流程</h1>
+      <p>面向二手房中介门店与连锁品牌，覆盖房源采集、客户线索、需求匹配、带看协同、议价签约、贷款过户、佣金结算与数据复盘。减少信息断层，让每一条房源和客户都留下可追溯的轨迹。</p>
+      <div class="hero-actions">
+        <a class="btn primary" href="prototype.html">体验可交互原型 <span>→</span></a>
+        <a class="btn light" href="prd.html">阅读产品需求文档</a>
+        <a class="btn light" href="flows.html">查看业务流程图</a>
+      </div>
+      <div class="hero-meta">
+        <div><span>核心模块</span><strong>7 大业务模块</strong></div>
+        <div><span>业务流程</span><strong>8 个关键节点</strong></div>
+        <div><span>角色权限</span><strong>4 类角色</strong></div>
+        <div><span>版本</span><strong>v1.0 MVP</strong></div>
+      </div>
+    </div>
+  </section>
+
+  <section style="margin-top:42px">
+    <div class="eyebrow">DELIVERABLES</div>
+    <h2 class="section-title">本次交付内容</h2>
+    <p class="section-desc">三份互相印证的成果物：需求定义怎么做、流程定义怎么跑、原型定义怎么点。</p>
+    <div class="deliver">
+      <article class="card deliver-card">
+        <span class="num">01</span>
+        <div class="ico" style="background:var(--primary-soft);color:var(--primary)">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h6"/></svg>
+        </div>
+        <h3>产品需求文档 PRD</h3>
+        <p>完整定义产品边界与功能细节，可直接用于研发排期、评审与验收。</p>
+        <ul>
+          <li>产品目标 / 用户角色 / 权限矩阵</li>
+          <li>7 模块详细需求与字段定义</li>
+          <li>业务规则、异常场景、数据模型</li>
+          <li>非功能需求与三阶段版本规划</li>
+        </ul>
+        <a class="link" href="prd.html">打开 PRD <span>→</span></a>
+      </article>
+      <article class="card deliver-card">
+        <span class="num">02</span>
+        <div class="ico" style="background:var(--accent-soft);color:#b45309">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="5" cy="6" r="2.5"/><circle cx="19" cy="6" r="2.5"/><circle cx="12" cy="18" r="2.5"/><path d="M7.5 6h9M6.2 8.2l4.6 7.6M17.8 8.2l-4.6 7.6"/></svg>
+        </div>
+        <h3>业务流程图</h3>
+        <p>用泳道图与状态机把门店真实作业方式讲清楚，减少跨岗位理解成本。</p>
+        <ul>
+          <li>主业务流程泳道图（8 阶段）</li>
+          <li>房源状态 / 客户阶段流转图</li>
+          <li>带看预约与成交佣金结算流程</li>
+          <li>系统功能结构图</li>
+        </ul>
+        <a class="link" href="flows.html">打开流程图 <span>→</span></a>
+      </article>
+      <article class="card deliver-card">
+        <span class="num">03</span>
+        <div class="ico" style="background:var(--success-soft);color:#059669">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M9 9v11"/><circle cx="6" cy="6.5" r=".6" fill="currentColor"/><circle cx="8" cy="6.5" r=".6" fill="currentColor"/></svg>
+        </div>
+        <h3>CRM 云端协同系统</h3>
+        <p>可登录使用的团队版系统，数据与操作真实可点击，支持多人协同与跨设备同步。</p>
+        <ul>
+          <li>工作台 / 房源 / 客户 / 带看 / 成交 / 报表 / 设置</li>
+          <li>预置 100 套房源 + 100 位客户及关联带看成交</li>
+          <li>分页排序、高级筛选、批量操作、表单校验</li>
+          <li>手机号 / 邮箱验证码登录，团队邀请码加入</li>
+          <li>云端存储，成员改动约 10 秒内自动同步</li>
+          <li>字段级并发合并，同字段冲突逐字段提示确认</li>
+        </ul>
+        <a class="link" href="prototype.html">打开原型 <span>→</span></a>
+      </article>
+    </div>
+  </section>
+
+  <section style="margin-top:44px">
+    <div class="eyebrow">CAPABILITY MAP</div>
+    <h2 class="section-title">系统能力地图</h2>
+    <p class="section-desc">围绕「房、客、带看、成交、人、数」六要素构建闭环。</p>
+    <div class="cap-grid">
+      <div class="cap"><span class="dot" style="background:var(--primary)"></span><div><b>房源全生命周期</b><span>录入、验真、定价、上下架、调价、成交归档，状态可追溯。</span></div></div>
+      <div class="cap"><span class="dot" style="background:var(--accent)"></span><div><b>客户线索池</b><span>多渠道线索归集、去重、分级、跟进提醒与流失预警。</span></div></div>
+      <div class="cap"><span class="dot" style="background:var(--purple)"></span><div><b>智能匹配推荐</b><span>按预算、区域、户型等维度计算匹配度，推荐房源与客户。</span></div></div>
+      <div class="cap"><span class="dot" style="background:var(--success)"></span><div><b>带看协同</b><span>预约、日程冲突校验、带看反馈与二次跟进任务自动生成。</span></div></div>
+      <div class="cap"><span class="dot" style="background:#0ea5e9"></span><div><b>成交与佣金</b><span>签约、贷款、过户、交付节点管理，佣金比例与业绩自动计算。</span></div></div>
+      <div class="cap"><span class="dot" style="background:var(--danger)"></span><div><b>数据经营看板</b><span>房源去化、客户转化漏斗、带看转化、经纪人业绩多维分析。</span></div></div>
+    </div>
+  </section>
+
+  <section style="margin-top:44px">
+    <div class="eyebrow">CORE JOURNEY</div>
+    <h2 class="section-title">一笔二手房交易的八个关键节点</h2>
+    <p class="section-desc">系统在每个节点提供记录、提醒与卡点校验，避免"口头交接"造成丢单。</p>
+    <div class="steps">
+      <div class="step"><div class="s-num">STEP 01</div><b>房源采集</b><span>业主委托 · 实勘验真</span></div>
+      <div class="step"><div class="s-num">STEP 02</div><b>客户建档</b><span>线索接入 · 需求画像</span></div>
+      <div class="step"><div class="s-num">STEP 03</div><b>需求匹配</b><span>条件筛选 · 智能推荐</span></div>
+      <div class="step"><div class="s-num">STEP 04</div><b>预约带看</b><span>档期协同 · 冲突提醒</span></div>
+      <div class="step"><div class="s-num">STEP 05</div><b>带看反馈</b><span>意向记录 · 跟进任务</span></div>
+      <div class="step"><div class="s-num">STEP 06</div><b>议价签约</b><span>价格审批 · 合同归档</span></div>
+      <div class="step"><div class="s-num">STEP 07</div><b>贷款过户</b><span>节点跟踪 · 材料清单</span></div>
+      <div class="step"><div class="s-num">STEP 08</div><b>交付结算</b><span>佣金核算 · 业绩入账</span></div>
+      <div class="step" style="grid-column:span 2;background:var(--primary-soft);border-color:#c7d9ff">
+        <div class="s-num">LOOP BACK</div><b>复盘与再营销</b><span>成交数据回流至房源定价与客户画像，持续提升匹配准确率</span>
+      </div>
+    </div>
+  </section>
+
+  <div class="note">
+    <b>使用建议：</b>先看 <a href="flows.html" style="color:var(--primary);font-weight:700">业务流程图</a> 理解业务骨架 → 再看 <a href="prd.html" style="color:var(--primary);font-weight:700">PRD</a> 确认功能边界 → 最后进入 <a href="prototype.html" style="color:var(--primary);font-weight:700">云端系统</a> 登录使用。演示团队邀请码 QJ-DEMO-2026，首次加入会自动把本地 100+100 数据同步到云端。
+  </div>
+</main>
+
+<footer class="footer">栖居 · 二手房 CRM 解决方案　|　交付物：PRD · 业务流程图 · 可交互原型　|　v1.0</footer>
+</body>
+</html>

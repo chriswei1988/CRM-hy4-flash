@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>二手房 CRM · 业务流程图</title>
+<link rel="stylesheet" href="assets/css/common.css">
+<style>
+  .flow-nav{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:22px}
+  .flow-nav a{padding:7px 13px;border:1px solid var(--border);border-radius:999px;background:#fff;font-size:12.5px;font-weight:650;color:var(--muted);transition:.18s}
+  .flow-nav a:hover{border-color:var(--primary);color:var(--primary)}
+  .flow-card{padding:24px 28px 28px;margin-bottom:24px;scroll-margin-top:86px}
+  .flow-card .hd{display:flex;align-items:flex-start;gap:12px;margin-bottom:6px}
+  .flow-card .hd .n{width:28px;height:28px;border-radius:8px;background:var(--primary);color:#fff;display:grid;place-items:center;font-size:12px;font-weight:800;flex:none;margin-top:2px}
+  .flow-card h2{font-size:18px;margin:0 0 4px}
+  .flow-card .sub{color:var(--muted);font-size:12.5px;margin:0 0 18px}
+  .diagram{width:100%;overflow-x:auto;border:1px solid var(--border);border-radius:12px;background:linear-gradient(180deg,#fff,#fbfcff);padding:12px}
+  .flow-svg{display:block;width:100%;height:auto;min-width:760px}
+  .legend{display:flex;gap:20px;flex-wrap:wrap;margin-top:14px;font-size:11.5px;color:var(--muted)}
+  .legend i{display:inline-block;width:18px;height:8px;border-radius:3px;margin-right:6px;vertical-align:middle}
+  /* SVG shared styles */
+  .lane{fill:#f8fafc;stroke:#e5eaf2}
+  .lane-alt{fill:#f1f5f9;stroke:#e5eaf2}
+  .lane-label{fill:#475569;font-size:13px;font-weight:800}
+  .stage-pill{fill:#eef4ff;stroke:#c7d9ff}
+  .stage-text{fill:#1d4ed8;font-size:11.5px;font-weight:800;text-anchor:middle;dominant-baseline:central}
+  .box{fill:#fff;stroke:#cbd5e1;stroke-width:1.3}
+  .box.blue{fill:#eef4ff;stroke:#93b4fd}
+  .box.amber{fill:#fff7e6;stroke:#fcd34d}
+  .box.green{fill:#e9f9f3;stroke:#6ee7b7}
+  .box.purple{fill:#f3eefe;stroke:#c4b5fd}
+  .box.red{fill:#fef0f0;stroke:#fca5a5}
+  .box.gray{fill:#f1f5f9;stroke:#cbd5e1}
+  .t{font-size:11px;font-weight:650;fill:#334155;text-anchor:middle;dominant-baseline:central}
+  .t.small{font-size:10px}
+  .t.bold{font-weight:800;fill:#1e293b}
+  .diamond{fill:#fff7e6;stroke:#f59e0b;stroke-width:1.5}
+  .flow-arrow{stroke:#2563eb;stroke-width:1.9;fill:none;marker-end:url(#flowArrow)}
+  .flow-arrow.red{stroke:#ef4444;marker-end:url(#redArrow)}
+  .flow-arrow.gray{stroke:#94a3b8;stroke-dasharray:5 4}
+  .spine{stroke:#dbe3ef;stroke-width:1;stroke-dasharray:3 5}
+  .lbl{font-size:10px;fill:#64748b;text-anchor:middle}
+  .lbl.blue{fill:#2563eb;font-weight:700}
+  .lbl.red{fill:#dc2626;font-weight:700}
+  @media(max-width:860px){.flow-card{padding:20px 16px}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <marker id="flowArrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#2563eb"/></marker>
+  <marker id="redArrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#ef4444"/></marker>
+</defs></svg>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="index.html">
+      <span class="brand-mark"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.8V21h14V9.8"/><path d="M9.5 21v-6.5h5V21"/></svg></span>
+      <span>栖居 CRM<small>SECOND-HAND HOUSING</small></span>
+    </a>
+    <nav class="nav">
+      <a href="index.html">方案总览</a>
+      <a href="prd.html">产品需求 PRD</a>
+      <a class="active" href="flows.html">业务流程图</a>
+      <a class="nav-cta" href="prototype.html">进入系统原型 →</a>
+    </nav>
+  </div>
+</header>
+
+<main class="container">
+  <div class="page-head">
+    <div class="eyebrow">BUSINESS PROCESS MAP</div>
+    <h1>业务流程图与状态机</h1>
+    <p>从门店真实作业方式出发，梳理 1 张主流程泳道图、2 张状态流转图、2 张关键子流程图与 1 张功能结构图。可与 <a href="prd.html" style="color:var(--primary);font-weight:700">PRD 功能编号</a> 对照阅读。</p>
+  </div>
+
+  <div class="flow-nav">
+    <a href="#f1">① 主业务泳道图</a>
+    <a href="#f2">② 房源状态流转</a>
+    <a href="#f3">③ 客户阶段流转</a>
+    <a href="#f4">④ 带看预约流程</a>
+    <a href="#f5">⑤ 成交与佣金流程</a>
+    <a href="#f6">⑥ 系统功能结构</a>
+  </div>
+
+  <!-- ① 主流程泳道图 -->
+  <section class="card flow-card" id="f1">
+    <div class="hd"><span class="n">1</span><div><h2>主业务流程泳道图（8 阶段 × 5 角色）</h2></div></div>
+    <p class="sub">横向为交易推进阶段，纵向为参与角色。蓝色节点为系统自动动作；同一阶段内各角色协作，由系统负责校验与留痕。</p>
+    <div class="diagram">
+      <svg class="flow-svg" viewBox="0 0 1280 560" xmlns="http://www.w3.org/2000/svg">
+        <!-- lane bands -->
+        <rect class="lane" x="6" y="56" width="1266" height="88" rx="8"/>
+        <rect class="lane-alt" x="6" y="144" width="1266" height="88" rx="8"/>
+        <rect class="lane" x="6" y="232" width="1266" height="88" rx="8"/>
+        <rect class="lane-alt" x="6" y="320" width="1266" height="88" rx="8"/>
+        <rect class="lane" x="6" y="408" width="1266" height="88" rx="8"/>
+        <!-- lane labels -->
+        <text class="lane-label" x="60" y="100" text-anchor="middle" dominant-baseline="central">业主 / 房源方</text>
+        <text class="lane-label" x="60" y="188" text-anchor="middle" dominant-baseline="central">经纪人</text>
+        <text class="lane-label" x="60" y="276" text-anchor="middle" dominant-baseline="central">客户</text>
+        <text class="lane-label" x="60" y="364" text-anchor="middle" dominant-baseline="central">店长 / 交易专员</text>
+        <text class="lane-label" x="60" y="452" text-anchor="middle" dominant-baseline="central">系统</text>
+        <line x1="116" y1="56" x2="116" y2="496" stroke="#cbd5e1" stroke-width="1.2"/>
+        <!-- stage headers -->
+        <g><rect class="stage-pill" x="133" y="14" width="120" height="32" rx="16"/><text class="stage-text" x="193" y="30">① 房源采集</text></g>
+        <g><rect class="stage-pill" x="275" y="14" width="120" height="32" rx="16"/><text class="stage-text" x="335" y="30">② 客户建档</text></g>
+        <g><rect class="stage-pill" x="417" y="14" width="120" height="32" rx="16"/><text class="stage-text" x="477" y="30">③ 需求匹配</text></g>
+        <g><rect class="stage-pill" x="559" y="14" width="120" height="32" rx="16"/><text class="stage-text" x="619" y="30">④ 预约带看</text></g>
+        <g><rect class="stage-pill" x="701" y="14" width="120" height="32" rx="16"/><text class="stage-text" x="761" y="30">⑤ 带看反馈</text></g>
+        <g><rect class="stage-pill" x="843" y="14" width="120" height="32" rx="16"/><text class="stage-text" x="903" y="30">⑥ 议价签约</text></g>
+        <g><rect class="stage-pill" x="985" y="14" width="120" height="32" rx="16"/><text class="stage-text" x="1045" y="30">⑦ 贷款过户</text></g>
+        <g><rect class="stage-pill" x="1127" y="14" width="120" height="32" rx="16"/><text class="stage-text" x="1187" y="30">⑧ 交付结算</text></g>
+        <!-- stage spines -->
+        <line class="spine" x1="193" y1="54" x2="193" y2="496"/>
+        <line class="spine" x1="335" y1="54" x2="335" y2="496"/>
+        <line class="spine" x1="477" y1="54" x2="477" y2="496"/>
+        <line class="spine" x1="619" y1="54" x2="619" y2="496"/>
+        <line class="spine" x1="761" y1="54" x2="761" y2="496"/>
+        <line class="spine" x1="903" y1="54" x2="903" y2="496"/>
+        <line class="spine" x1="1045" y1="54" x2="1045" y2="496"/>
+        <line class="spine" x1="1187" y1="54" x2="1187" y2="496"/>
+        <!-- main flow arrows -->
+        <path class="flow-arrow" d="M251 188 H277"/>
+        <path class="flow-arrow" d="M393 188 H419"/>
+        <path class="flow-arrow" d="M535 188 H561"/>
+        <path class="flow-arrow" d="M677 188 H703"/>
+        <path class="flow-arrow" d="M819 188 H845"/>
+        <path class="flow-arrow" d="M961 188 H987"/>
+        <path class="flow-arrow" d="M1103 188 H1129"/>
+        <!-- Stage 1 -->
+        <g><rect class="box amber" x="137" y="81" width="112" height="38" rx="8"/><text class="t" x="193" y="100">委托房源·产权材料</text></g>
+        <g><rect class="box" x="137" y="169" width="112" height="38" rx="8"/><text class="t" x="193" y="188">录入房源·实勘</text></g>
+        <g><rect class="box blue" x="137" y="433" width="112" height="38" rx="8"/><text class="t small" x="193" y="452">生成房源档案</text></g>
+        <!-- Stage 2 -->
+        <g><rect class="box" x="279" y="257" width="112" height="38" rx="8"/><text class="t" x="335" y="276">提出需求·留线索</text></g>
+        <g><rect class="box" x="279" y="169" width="112" height="38" rx="8"/><text class="t" x="335" y="188">建立客户档案</text></g>
+        <g><rect class="box blue" x="279" y="433" width="112" height="38" rx="8"/><text class="t small" x="335" y="452">去重·生成画像</text></g>
+        <!-- Stage 3 -->
+        <g><rect class="box" x="421" y="169" width="112" height="38" rx="8"/><text class="t" x="477" y="188">设置匹配条件</text></g>
+        <g><rect class="box blue" x="421" y="433" width="112" height="38" rx="8"/><text class="t small" x="477" y="452">匹配度计算 Top5</text></g>
+        <g><rect class="box" x="421" y="257" width="112" height="38" rx="8"/><text class="t" x="477" y="276">查看推荐房源</text></g>
+        <!-- Stage 4 -->
+        <g><rect class="box" x="563" y="257" width="112" height="38" rx="8"/><text class="t" x="619" y="276">确认看房时间</text></g>
+        <g><rect class="box" x="563" y="169" width="112" height="38" rx="8"/><text class="t" x="619" y="188">发起带看预约</text></g>
+        <g><rect class="box blue" x="563" y="433" width="112" height="38" rx="8"/><text class="t small" x="619" y="452">档期冲突校验</text></g>
+        <!-- Stage 5 -->
+        <g><rect class="box" x="705" y="257" width="112" height="38" rx="8"/><text class="t" x="761" y="276">实地看房·表态</text></g>
+        <g><rect class="box" x="705" y="169" width="112" height="38" rx="8"/><text class="t" x="761" y="188">带看·录入反馈</text></g>
+        <g><rect class="box blue" x="705" y="433" width="112" height="38" rx="8"/><text class="t small" x="761" y="452">生成跟进任务</text></g>
+        <!-- Stage 6 -->
+        <g><rect class="box amber" x="847" y="81" width="112" height="38" rx="8"/><text class="t" x="903" y="100">确认成交价</text></g>
+        <g><rect class="box" x="847" y="169" width="112" height="38" rx="8"/><text class="t" x="903" y="188">议价·签约登记</text></g>
+        <g><rect class="box purple" x="847" y="345" width="112" height="38" rx="8"/><text class="t" x="903" y="364">折扣审批</text></g>
+        <g><rect class="box blue" x="847" y="433" width="112" height="38" rx="8"/><text class="t small" x="903" y="452">生成成交单</text></g>
+        <!-- Stage 7 -->
+        <g><rect class="box" x="989" y="257" width="112" height="38" rx="8"/><text class="t" x="1045" y="276">提交贷款材料</text></g>
+        <g><rect class="box" x="989" y="169" width="112" height="38" rx="8"/><text class="t" x="1045" y="188">跟进贷款过户</text></g>
+        <g><rect class="box purple" x="989" y="345" width="112" height="38" rx="8"/><text class="t" x="1045" y="364">节点督办</text></g>
+        <g><rect class="box blue" x="989" y="433" width="112" height="38" rx="8"/><text class="t small" x="1045" y="452">卡单逾期预警</text></g>
+        <!-- Stage 8 -->
+        <g><rect class="box" x="1131" y="257" width="112" height="38" rx="8"/><text class="t" x="1187" y="276">验收收房</text></g>
+        <g><rect class="box" x="1131" y="169" width="112" height="38" rx="8"/><text class="t" x="1187" y="188">归档成交材料</text></g>
+        <g><rect class="box purple" x="1131" y="345" width="112" height="38" rx="8"/><text class="t" x="1187" y="364">佣金核算</text></g>
+        <g><rect class="box blue" x="1131" y="433" width="112" height="38" rx="8"/><text class="t small" x="1187" y="452">业绩入账</text></g>
+        <!-- bottom legend -->
+        <text class="lbl" x="20" y="532">读图说明：横向实线箭头 = 主流程推进；虚线列 = 同一阶段的多角色协作；蓝色 = 系统自动动作；黄色 = 外部参与方；紫色 = 管理审批动作。</text>
+      </svg>
+    </div>
+    <div class="legend">
+      <span><i style="background:#eef4ff;border:1px solid #93b4fd"></i>系统自动</span>
+      <span><i style="background:#fff7e6;border:1px solid #fcd34d"></i>外部参与方</span>
+      <span><i style="background:#f3eefe;border:1px solid #c4b5fd"></i>管理审批</span>
+      <span><i style="background:#fff;border:1px solid #cbd5e1"></i>人工操作</span>
+    </div>
+  </section>
+
+  <!-- ② 房源状态流转 -->
+  <section class="card flow-card" id="f2">
+    <div class="hd"><span class="n">2</span><div><h2>房源状态流转图</h2></div></div>
+    <p class="sub">状态机严格控制房源生命周期，已成交为终态；所有流转均写入房源操作日志。</p>
+    <div class="diagram">
+      <svg class="flow-svg" viewBox="0 0 1100 340" xmlns="http://www.w3.org/2000/svg">
+        <g><rect class="box amber" x="30" y="100" width="160" height="64" rx="11"/><text class="t bold" x="110" y="132">待核验</text></g>
+        <g><rect class="box blue" x="265" y="100" width="160" height="64" rx="11"/><text class="t bold" x="345" y="132">在售</text></g>
+        <g><rect class="box purple" x="500" y="100" width="160" height="64" rx="11"/><text class="t bold" x="580" y="132">已下定</text></g>
+        <g><rect class="box green" x="735" y="100" width="160" height="64" rx="11"/><text class="t bold" x="815" y="132">已成交（终态）</text></g>
+        <g><rect class="box gray" x="500" y="245" width="160" height="64" rx="11"/><text class="t bold" x="580" y="277">已下架</text></g>
+        <path class="flow-arrow" d="M190 132 H257"/>
+        <text class="lbl blue" x="224" y="120">验真通过</text>
+        <path class="flow-arrow" d="M425 132 H492"/>
+        <text class="lbl blue" x="459" y="120">客户下定</text>
+        <path class="flow-arrow" d="M660 132 H727"/>
+        <text class="lbl blue" x="694" y="120">签约完成</text>
+        <path class="flow-arrow" d="M345 164 V210 H580 V237"/>
+        <text class="lbl" x="450" y="202">店长/经纪人下架申请</text>
+        <path class="flow-arrow" d="M500 277 H430 Q400 277 400 245 V180"/>
+        <text class="lbl" x="448" y="300">重新上架（需复核）</text>
+        <path class="flow-arrow red" d="M110 164 V226 H492" marker-end="url(#redArrow)"/>
+        <text class="lbl red" x="300" y="222">验真驳回 → 下架</text>
+        <path class="flow-arrow gray" d="M580 100 V64 H345 V100" marker-end="url(#flowArrow)"/>
+        <text class="lbl" x="462" y="58">下定取消（需审批）</text>
+        <text class="lbl" x="930" y="132">终态后房源核心字段锁定</text>
+      </svg>
+    </div>
+  </section>
+
+  <!-- ③ 客户阶段流转 -->
+  <section class="card flow-card" id="f3">
+    <div class="hd"><span class="n">3</span><div><h2>客户阶段流转图</h2></div></div>
+    <p class="sub">客户阶段单向推进；任一在途阶段均可标记流失，必须填写流失原因，便于后续复盘与再营销。</p>
+    <div class="diagram">
+      <svg class="flow-svg" viewBox="0 0 1100 350" xmlns="http://www.w3.org/2000/svg">
+        <g><rect class="box" x="25" y="86" width="160" height="64" rx="11"/><text class="t bold" x="105" y="118">新线索</text></g>
+        <g><rect class="box blue" x="235" y="86" width="160" height="64" rx="11"/><text class="t bold" x="315" y="118">跟进中</text></g>
+        <g><rect class="box blue" x="445" y="86" width="160" height="64" rx="11"/><text class="t bold" x="525" y="118">已带看</text></g>
+        <g><rect class="box amber" x="655" y="86" width="160" height="64" rx="11"/><text class="t bold" x="735" y="118">强意向</text></g>
+        <g><rect class="box green" x="865" y="86" width="160" height="64" rx="11"/><text class="t bold" x="945" y="118">已成交（终态）</text></g>
+        <g><rect class="box red" x="445" y="245" width="160" height="64" rx="11"/><text class="t bold" x="525" y="277">已流失</text></g>
+        <path class="flow-arrow" d="M185 118 H227"/>
+        <path class="flow-arrow" d="M395 118 H437"/>
+        <path class="flow-arrow" d="M605 118 H647"/>
+        <path class="flow-arrow" d="M815 118 H857"/>
+        <text class="lbl blue" x="206" y="106">首次联系</text>
+        <text class="lbl blue" x="416" y="106">完成带看</text>
+        <text class="lbl blue" x="626" y="106">3次≥4星</text>
+        <text class="lbl blue" x="836" y="106">签约</text>
+        <path class="flow-arrow red" d="M315 150 V210 H525 V237" marker-end="url(#redArrow)"/>
+        <path class="flow-arrow red" d="M525 150 V237" marker-end="url(#redArrow)"/>
+        <path class="flow-arrow red" d="M735 150 V210 H605 V237" marker-end="url(#redArrow)"/>
+        <path class="flow-arrow gray" d="M105 150 V222 H437 V277" marker-end="url(#flowArrow)"/>
+        <text class="lbl red" x="640" y="206">标记流失（必填原因）</text>
+        <text class="lbl" x="750" y="300">流失客户进入再营销池，60 天后可重新激活为「新线索」</text>
+      </svg>
+    </div>
+  </section>
+
+  <!-- ④ 带看预约流程 -->
+  <section class="card flow-card" id="f4">
+    <div class="hd"><span class="n">4</span><div><h2>带看预约与反馈流程</h2></div></div>
+    <p class="sub">核心是档期冲突校验与带看后 24 小时反馈闭环，避免"约了没人、看完没记录"。</p>
+    <div class="diagram">
+      <svg class="flow-svg" viewBox="0 0 900 760" xmlns="http://www.w3.org/2000/svg">
+        <g><rect class="box blue" x="350" y="20" width="200" height="52" rx="10"/><text class="t bold" x="450" y="46">选择客户与意向房源</text></g>
+        <path class="flow-arrow" d="M450 72 V112"/>
+        <path class="diamond" d="M450 114 L580 168 L450 222 L320 168 Z"/>
+        <text class="t bold" x="450" y="168">档期 / 房源状态冲突？</text>
+        <path class="flow-arrow red" d="M580 168 H690" marker-end="url(#redArrow)"/>
+        <text class="lbl red" x="632" y="156">是</text>
+        <g><rect class="box amber" x="690" y="141" width="180" height="54" rx="10"/><text class="t" x="780" y="168">调整时间或改派经纪人</text></g>
+        <path class="flow-arrow red" d="M780 195 V240 H450 V224" marker-end="url(#redArrow)"/>
+        <path class="flow-arrow" d="M450 222 V262"/>
+        <text class="lbl blue" x="468" y="248">否</text>
+        <g><rect class="box blue" x="350" y="262" width="200" height="52" rx="10"/><text class="t bold" x="450" y="288">生成带看预约单</text></g>
+        <path class="flow-arrow" d="M450 314 V350"/>
+        <g><rect class="box" x="350" y="350" width="200" height="52" rx="10"/><text class="t" x="450" y="376">通知客户、业主与经纪人</text></g>
+        <path class="flow-arrow" d="M450 402 V438"/>
+        <g><rect class="box" x="350" y="438" width="200" height="52" rx="10"/><text class="t" x="450" y="464">执行带看</text></g>
+        <path class="flow-arrow" d="M450 490 V520"/>
+        <path class="diamond" d="M450 522 L570 572 L450 622 L330 572 Z"/>
+        <text class="t bold" x="450" y="572">带看是否完成？</text>
+        <path class="flow-arrow red" d="M570 572 H690" marker-end="url(#redArrow)"/>
+        <text class="lbl red" x="628" y="560">否</text>
+        <g><rect class="box red" x="690" y="545" width="180" height="54" rx="10"/><text class="t" x="780" y="572">取消/改期并填原因</text></g>
+        <path class="flow-arrow" d="M450 622 V658"/>
+        <text class="lbl blue" x="468" y="644">是</text>
+        <g><rect class="box amber" x="330" y="658" width="240" height="56" rx="10"/><text class="t" x="450" y="678">24h 内填写反馈与意向评分</text><text class="t small" x="450" y="696">关注点 / 异议 / 复看意愿</text></g>
+        <path class="flow-arrow" d="M450 714 V736"/>
+        <text class="lbl blue" x="450" y="750">系统自动生成跟进任务并更新客户阶段</text>
+      </svg>
+    </div>
+  </section>
+
+  <!-- ⑤ 成交签约与佣金结算 -->
+  <section class="card flow-card" id="f5">
+    <div class="hd"><span class="n">5</span><div><h2>议价签约与佣金结算流程</h2></div></div>
+    <p class="sub">以折扣审批为风控起点，以交付完成为结算前提；任一节点超过 7 天自动预警。</p>
+    <div class="diagram">
+      <svg class="flow-svg" viewBox="0 0 1160 430" xmlns="http://www.w3.org/2000/svg">
+        <g><rect class="box" x="20" y="66" width="130" height="52" rx="10"/><text class="t" x="85" y="92">议价申请</text></g>
+        <path class="flow-arrow" d="M150 92 H180"/>
+        <path class="diamond" d="M250 48 L360 92 L250 136 L140 92 Z"/>
+        <text class="t small bold" x="250" y="92">低于挂牌价 95%？</text>
+        <path class="flow-arrow red" d="M250 48 V20 H410" marker-end="url(#redArrow)"/>
+        <text class="lbl red" x="300" y="18">是</text>
+        <g><rect class="box purple" x="410" y="66" width="130" height="52" rx="10"/><text class="t" x="475" y="92">店长审批</text></g>
+        <path class="flow-arrow red" d="M475 66 V44 H380 V134 H250 V138" marker-end="url(#redArrow)"/>
+        <text class="lbl red" x="380" y="150">驳回重议</text>
+        <path class="flow-arrow" d="M540 92 H600"/>
+        <text class="lbl blue" x="568" y="80">否 / 通过</text>
+        <g><rect class="box blue" x="600" y="66" width="140" height="52" rx="10"/><text class="t bold" x="670" y="92">生成成交单</text></g>
+        <path class="flow-arrow" d="M740 92 H820 V180 H85 V218"/>
+        <text class="lbl blue" x="450" y="174">进入交易执行阶段</text>
+        <g><rect class="box blue" x="20" y="218" width="130" height="56" rx="10"/><text class="t" x="85" y="246">签约登记</text></g>
+        <path class="flow-arrow" d="M150 246 H205"/>
+        <g><rect class="box" x="205" y="218" width="130" height="56" rx="10"/><text class="t" x="270" y="246">贷款办理</text></g>
+        <path class="flow-arrow" d="M335 246 H390"/>
+        <g><rect class="box" x="390" y="218" width="130" height="56" rx="10"/><text class="t" x="455" y="246">过户登记</text></g>
+        <path class="flow-arrow" d="M520 246 H575"/>
+        <g><rect class="box" x="575" y="218" width="130" height="56" rx="10"/><text class="t" x="640" y="246">交付验收</text></g>
+        <path class="flow-arrow" d="M705 246 H760"/>
+        <g><rect class="box amber" x="760" y="218" width="150" height="56" rx="10"/><text class="t" x="835" y="246">佣金比例计算</text></g>
+        <path class="flow-arrow" d="M835 274 V320"/>
+        <g><rect class="box green" x="760" y="320" width="150" height="56" rx="10"/><text class="t bold" x="835" y="348">业绩分摊入账</text></g>
+        <path class="flow-arrow gray" d="M910 246 H1050 V210" marker-end="url(#flowArrow)"/>
+        <text class="lbl" x="980" y="238">交付后方可结算</text>
+        <text class="lbl" x="85" y="300">节点停留 &gt; 7 天 → 系统生成卡单预警</text>
+      </svg>
+    </div>
+  </section>
+
+  <!-- ⑥ 功能结构 -->
+  <section class="card flow-card" id="f6">
+    <div class="hd"><span class="n">6</span><div><h2>系统功能结构图</h2></div></div>
+    <p class="sub">7 大模块构成完整作业闭环，与 PRD 第 4 章功能架构一一对应。</p>
+    <div class="diagram">
+      <svg class="flow-svg" viewBox="0 0 1160 520" xmlns="http://www.w3.org/2000/svg">
+        <g><rect class="box blue" x="480" y="18" width="200" height="50" rx="12"/><text class="t bold" x="580" y="43" style="font-size:14px">栖居二手房 CRM v1.0</text></g>
+        <path class="spine" d="M580 68 V104 M100 104 H1060"/>
+        <path class="flow-arrow" d="M100 104 V122"/>
+        <path class="flow-arrow" d="M260 104 V122"/>
+        <path class="flow-arrow" d="M420 104 V122"/>
+        <path class="flow-arrow" d="M580 104 V122"/>
+        <path class="flow-arrow" d="M740 104 V122"/>
+        <path class="flow-arrow" d="M900 104 V122"/>
+        <path class="flow-arrow" d="M1060 104 V122"/>
+        <g><rect class="box" x="35" y="122" width="130" height="46" rx="9"/><text class="t bold" x="100" y="145">工作台</text></g>
+        <g><rect class="box" x="195" y="122" width="130" height="46" rx="9"/><text class="t bold" x="260" y="145">房源管理</text></g>
+        <g><rect class="box" x="355" y="122" width="130" height="46" rx="9"/><text class="t bold" x="420" y="145">客户管理</text></g>
+        <g><rect class="box" x="515" y="122" width="130" height="46" rx="9"/><text class="t bold" x="580" y="145">带看管理</text></g>
+        <g><rect class="box" x="675" y="122" width="130" height="46" rx="9"/><text class="t bold" x="740" y="145">成交管理</text></g>
+        <g><rect class="box" x="835" y="122" width="130" height="46" rx="9"/><text class="t bold" x="900" y="145">数据报表</text></g>
+        <g><rect class="box" x="995" y="122" width="130" height="46" rx="9"/><text class="t bold" x="1060" y="145" style="font-size:10px">系统设置</text></g>
+        <g class="t small" text-anchor="middle">
+          <text x="100" y="196">指标概览</text><text x="100" y="220">待办任务</text><text x="100" y="244">最近动态</text><text x="100" y="268">跟进提醒</text>
+          <text x="260" y="196">房源列表</text><text x="260" y="220">房源档案</text><text x="260" y="244">验真实勘</text><text x="260" y="268">调价上下架</text>
+          <text x="420" y="196">线索池</text><text x="420" y="220">需求画像</text><text x="420" y="244">跟进记录</text><text x="420" y="268">流失预警</text>
+          <text x="580" y="196">带看预约</text><text x="580" y="220">日程视图</text><text x="580" y="244">反馈评分</text><text x="580" y="268">冲突校验</text>
+          <text x="740" y="196">签约登记</text><text x="740" y="220">交易节点</text><text x="740" y="244">议价审批</text><text x="740" y="268">佣金业绩</text>
+          <text x="900" y="196">经营看板</text><text x="900" y="220">转化漏斗</text><text x="900" y="244">业绩排行</text><text x="900" y="268">导出 CSV</text>
+          <text x="1060" y="196">组织账号</text><text x="1060" y="220">角色权限</text><text x="1060" y="244">数据字典</text><text x="1060" y="268">佣金规则 / 日志</text>
+        </g>
+        <line x1="60" y1="316" x2="1100" y2="316" stroke="#e5eaf2"/>
+        <text class="lbl" x="580" y="348" style="font-size:12px;font-weight:700;fill:#475569">底层支撑：权限鉴权 · 操作审计 · 消息提醒 · 文件存储 · 数据统计</text>
+        <g><rect class="box gray" x="180" y="392" width="220" height="56" rx="10"/><text class="t" x="290" y="420">房源 / 客户 / 交易 主数据</text></g>
+        <g><rect class="box gray" x="470" y="392" width="220" height="56" rx="10"/><text class="t" x="580" y="420">业务规则引擎</text></g>
+        <g><rect class="box gray" x="760" y="392" width="220" height="56" rx="10"/><text class="t" x="870" y="420">指标计算与报表服务</text></g>
+        <text class="lbl" x="580" y="488">所有模块共享统一数据底座，确保「房源—客户—带看—成交」链路数据一致</text>
+      </svg>
+    </div>
+  </section>
+
+  <div class="note"><b>配套阅读：</b>流程图描述"业务怎么跑"，<a href="prd.html" style="color:var(--primary);font-weight:700">PRD</a> 描述"系统怎么做"，<a href="prototype.html" style="color:var(--primary);font-weight:700">系统原型</a> 展示"用户怎么点"。建议三份文档交叉走查。</div>
+</main>
+<footer class="footer">栖居 · 二手房 CRM　|　业务流程图 v1.0　|　共 6 张图</footer>
+</body>
+</html>
