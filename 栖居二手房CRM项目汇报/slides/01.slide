@@ -1,0 +1,30 @@
+<Slide style={{ width: '1280px', height: '720px', background: '#171F2E', padding: '60px', fontFamily: 'Microsoft YaHei' }}>
+  <Box style={{ height: '100%', flexDirection: 'column', justifyContent: 'space-between' }}>
+    <Box style={{ flexDirection: 'row', alignItems: 'center', gap: 12 }}>
+      <Box style={{ width: 30, height: 30, borderRadius: 8, background: '#5A7CB7', alignItems: 'center', justifyContent: 'center' }}>
+        <Text style={{ fontSize: 16, fontWeight: 'bold', color: '#FFFFFF' }}>栖</Text>
+      </Box>
+      <Text style={{ fontSize: 16, fontWeight: 'bold', color: '#B5C4DF', letterSpacing: 2 }}>QIJU · SECOND-HAND HOUSING CRM</Text>
+    </Box>
+    <Box style={{ flexDirection: 'column', gap: 24 }}>
+      <Text style={{ fontSize: 84, fontWeight: 'bold', color: '#FFFFFF', lineHeight: 1.15 }}>栖居二手房 CRM</Text>
+      <Text style={{ fontSize: 28, color: '#B5C4DF', lineHeight: 1.4 }}>从业务闭环到云端协同的一套可落地系统</Text>
+      <Text style={{ fontSize: 18, color: '#87909B', lineHeight: 1.5 }}>方案总览 · 数据流程图 · 需求流程图 · PRD · 真实页面 · 邀请码登录 · 成交验证</Text>
+      <Box style={{ flexDirection: 'row', gap: 12, marginTop: 4 }}>
+        <Box style={{ paddingLeft: 14, paddingRight: 14, paddingTop: 8, paddingBottom: 8, borderRadius: 999, background: '#253649', border: '1px solid #5A7CB7' }}>
+          <Text style={{ fontSize: 15, color: '#B5C4DF' }}>云端协同</Text>
+        </Box>
+        <Box style={{ paddingLeft: 14, paddingRight: 14, paddingTop: 8, paddingBottom: 8, borderRadius: 999, background: '#253649', border: '1px solid #5A7CB7' }}>
+          <Text style={{ fontSize: 15, color: '#B5C4DF' }}>四角色邀请码</Text>
+        </Box>
+        <Box style={{ paddingLeft: 14, paddingRight: 14, paddingTop: 8, paddingBottom: 8, borderRadius: 999, background: '#253649', border: '1px solid #5A7CB7' }}>
+          <Text style={{ fontSize: 15, color: '#B5C4DF' }}>成交闭环验证</Text>
+        </Box>
+      </Box>
+    </Box>
+    <Box style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'flex-end' }}>
+      <Text style={{ fontSize: 16, color: '#87909B' }}>项目汇报</Text>
+      <Text style={{ fontSize: 16, color: '#87909B' }}>01 / 15</Text>
+    </Box>
+  </Box>
+</Slide>

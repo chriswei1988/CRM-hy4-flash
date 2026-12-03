@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>栖居二手房 CRM 项目汇报</title>
+<style>
+  @page { size: A4; margin: 16mm 15mm; }
+  * { box-sizing: border-box; }
+  body { font-family: 'Microsoft YaHei', 'Source Han Sans SC', sans-serif; color: #253649; font-size: 11pt; line-height: 1.65; margin: 0; background: #fff; }
+  h1,h2,h3 { color: #171F2E; margin: 0 0 10px; }
+  h1 { font-size: 30pt; }
+  h2 { font-size: 18pt; border-bottom: 2px solid #5A7CB7; padding-bottom: 6px; margin-top: 4px; }
+  h3 { font-size: 13pt; margin-top: 18px; }
+  p { margin: 6px 0; }
+  .cover { page-break-after: always; min-height: 245mm; background: #171F2E; color: #fff; padding: 30mm 18mm; border-radius: 4px; }
+  .cover h1 { color: #fff; font-size: 34pt; }
+  .cover .sub { color: #B5C4DF; font-size: 15pt; margin-top: 16px; }
+  .cover .meta { color: #87909B; font-size: 11pt; margin-top: 60px; }
+  .section { page-break-before: always; page-break-inside: avoid; }
+  .section:first-of-type { page-break-before: auto; }
+  .lead { color: #425C86; font-weight: bold; }
+  .kpis { display: flex; gap: 12px; margin: 16px 0; }
+  .kpi { flex: 1; border: 1px solid #E0E3E6; border-radius: 6px; padding: 12px; text-align: center; }
+  .kpi b { display: block; font-size: 20pt; color: #5A7CB7; }
+  .kpi span { font-size: 9pt; color: #87909B; }
+  .shot { width: 100%; border: 1px solid #E0E3E6; border-radius: 6px; margin: 10px 0 4px; }
+  .shot.small { width: 48%; }
+  .cap { color: #87909B; font-size: 9pt; margin-bottom: 12px; }
+  table { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 9.5pt; }
+  th,td { border: 1px solid #D9DEE7; padding: 6px 8px; text-align: left; vertical-align: top; }
+  th { background: #171F2E; color: #fff; }
+  tr:nth-child(even) td { background: #F7F9FC; }
+  ul { margin: 6px 0 12px; padding-left: 20px; }
+  li { margin: 3px 0; }
+  .note { background: #E8ECEF; border-left: 4px solid #5A7CB7; padding: 10px 14px; margin: 14px 0; }
+  .access { background: #171F2E; color: #fff; padding: 18px 20px; border-radius: 8px; }
+  .access h2 { color: #fff; border-color: #5A7CB7; }
+  .access a { color: #B5C4DF; word-break: break-all; }
+  .footer-note { color: #87909B; font-size: 9pt; margin-top: 24px; }
+</style>
+</head>
+<body>
+
+<section class="cover">
+  <div style="font-size:11pt;letter-spacing:3px;color:#5A7CB7">QIJU · SECOND-HAND HOUSING CRM</div>
+  <h1 style="margin-top:36px">栖居二手房 CRM<br>项目汇报</h1>
+  <div class="sub">项目概要 · 数据流程图 · 需求流程图 · 产品需求文档 · 真实页面</div>
+  <div class="meta">云端团队协同版</div>
+</section>
+
+<section class="section">
+  <h2>一、项目概要</h2>
+  <p>本项目面向二手房中介团队，把房源、客户、带看、成交从分散表格收进同一套系统，让每次跟进可追溯、每笔佣金可核算、每位成员看到同一份数据。交付形态为「文档 + 流程图 + 可运行系统」。</p>
+  <div class="kpis">
+    <div class="kpi"><b>100+100</b><span>房源与客户档案</span></div>
+    <div class="kpi"><b>7 大模块</b><span>工作台到系统设置</span></div>
+    <div class="kpi"><b>6 类</b><span>业务数据云端表</span></div>
+    <div class="kpi"><b>自动</b><span>跨设备同步</span></div>
+  </div>
+  <h3>功能范围</h3>
+  <ul>
+    <li>工作台：KPI、带看与成交趋势、客户转化漏斗、待办与动态。</li>
+    <li>房源管理：录入、筛选、排序、分页、批量操作、智能匹配。</li>
+    <li>客户管理：列表与看板、阶段流转、跟进记录、预算偏好。</li>
+    <li>带看管理：预约排期、档期冲突校验、反馈评分。</li>
+    <li>成交管理：节点推进、佣金自动计算、成交回写房源状态。</li>
+    <li>数据报表与系统设置：业绩统计、CSV 导出、成员与邀请码。</li>
+  </ul>
+  <div class="note">结论：系统已具备真实业务数据规模与多人协同能力，可直接用于门店试运行。</div>
+
+  <h3>业务闭环</h3>
+  <p>房源准备 → 客户匹配 → 带看推进 → 成交结算。每个阶段都有系统卡点：房源状态校验、客户预算校验、带看档期冲突校验、成交节点与佣金自动计算；所有操作自动留痕。</p>
+</section>
+
+<section class="section">
+  <h2>二、数据流程图</h2>
+  <p>按数据流图规范描述数据的来源、处理、存储与去向：顶层上下文图给出四个外部实体与 CRM 的交换关系；核心业务流串联房源、客户、带看、成交与动态；云端同步流说明字段级冲突如何被检测与解决。</p>
+  <img class="shot" src="ppt_assets/shot_dataflow.png" alt="数据流程图页面截图">
+  <div class="cap">图 1　数据流程图真实页面：顶层数据流图</div>
+  <h3>数据字典</h3>
+  <table>
+    <tr><th>数据表</th><th>主要字段</th><th>来源</th><th>去向</th></tr>
+    <tr><td>crm_houses</td><td>编号、标题、小区、区域、价格、面积、楼层、状态、业主电话、经纪人</td><td>业主委托 / 录入</td><td>房源列表、匹配、带看、报表</td></tr>
+    <tr><td>crm_clients</td><td>编号、姓名、电话、来源、预算上下限、偏好、阶段、负责人</td><td>客户咨询 / 登记</td><td>客户看板、匹配、跟进、报表</td></tr>
+    <tr><td>crm_viewings</td><td>编号、客户、房源、时间、经纪人、状态、评分、备注</td><td>预约与反馈</td><td>日程、阶段推进、热度统计</td></tr>
+    <tr><td>crm_deals</td><td>编号、客户、房源、成交价、佣金比例与金额、节点、日期</td><td>成交单录入</td><td>业绩统计、成交报表、状态回写</td></tr>
+    <tr><td>crm_tasks / crm_activities</td><td>待办标题、负责人、截止时间；动态时间、动作、对象、描述</td><td>系统生成 / 操作留痕</td><td>工作台待办与动态</td></tr>
+    <tr><td>crm_profiles / crm_workspaces / crm_meta</td><td>用户、角色、团队邀请码；全局版本号 rev</td><td>登录与提交</td><td>权限隔离、跨设备拉取</td></tr>
+  </table>
+</section>
+
+<section class="section">
+  <h2>三、需求流程图</h2>
+  <p>需求按「业务痛点 → 需求拆解 → 功能编号 → 原型页面 → 验收用例」五步落地。主业务泳道覆盖 8 阶段 × 5 角色，并在每个阶段标注系统自动动作与卡点。</p>
+  <img class="shot" src="ppt_assets/shot_flows.png" alt="业务流程图页面截图">
+  <div class="cap">图 2　业务流程图真实页面：主业务泳道图与状态机</div>
+  <h3>状态流转</h3>
+  <ul>
+    <li>房源：在售 → 已下定 → 已成交 / 已下架，状态只能按预设路径推进。</li>
+    <li>客户：新线索 → 跟进中 → 已带看 → 已成交，成交时回写房源与佣金数据。</li>
+    <li>带看：待确认 → 已确认 → 已完成，预约时校验档期冲突。</li>
+  </ul>
+  <h3>字段级冲突规则</h3>
+  <ul>
+    <li>不同字段并发修改：按字段版本自动合并，双方改动都保留。</li>
+    <li>同一字段并发修改：拦截提交，逐字段对比，由使用者裁决。</li>
+    <li>删除与修改并存：作为整条记录冲突提示，可恢复本地或删除。</li>
+  </ul>
+  <div class="note">结论：冲突未解决时暂停自动推送，避免把未确认的覆盖写回云端。</div>
+</section>
+
+<section class="section">
+  <h2>四、产品需求文档 PRD</h2>
+  <p>PRD 升级至 v1.2，共 11 章：产品背景与目标、角色权限矩阵、功能结构、各模块详细需求与字段定义、数据模型、非功能需求、版本规划与指标口径、云端技术方案及字段级冲突处理流程。</p>
+  <img class="shot" src="ppt_assets/shot_prd.png" alt="PRD 文档页面截图">
+  <div class="cap">图 3　PRD 真实页面</div>
+  <h3>关键规则</h3>
+  <table>
+    <tr><th>规则域</th><th>具体要求</th><th>验收口径</th></tr>
+    <tr><td>表单校验</td><td>必填项、数字范围、手机号格式、楼层与总楼层、预算上下限</td><td>非法输入就地提示，无法保存</td></tr>
+    <tr><td>列表操作</td><td>10/20/50 分页、表头排序、多条件筛选、批量改状态与删除</td><td>100+100 数据下结果可核对</td></tr>
+    <tr><td>成交与佣金</td><td>节点推进、佣金比例与金额自动计算、成交回写房源状态</td><td>同一成交单口径前后一致</td></tr>
+    <tr><td>权限隔离</td><td>团队工作区 + 行级安全策略</td><td>跨团队访问被数据库层拒绝</td></tr>
+    <tr><td>字段级冲突</td><td>按字段版本比对，不同字段自动合并，同字段弹窗裁决</td><td>双方改动不丢失，冲突有处理人</td></tr>
+    <tr><td>同步机制</td><td>只传变化字段，rev 递增；其他设备自动拉取</td><td>两台设备改动可互见</td></tr>
+  </table>
+</section>
+
+<section class="section">
+  <h2>五、真实页面截图</h2>
+  <p>以下截图均由真实浏览器打开本地系统后采集，非设计稿。</p>
+  <img class="shot" src="ppt_assets/shot_dashboard.png" alt="工作台截图">
+  <div class="cap">图 4　工作台：KPI、趋势、漏斗、待办与动态</div>
+  <img class="shot small" src="ppt_assets/shot_houses.png" alt="房源管理截图">
+  <img class="shot small" src="ppt_assets/shot_clients.png" alt="客户管理截图">
+  <div class="cap">图 5　房源管理与客户管理</div>
+  <img class="shot" src="ppt_assets/shot_reports.png" alt="数据报表截图">
+  <div class="cap">图 6　数据报表：成交与佣金统计</div>
+</section>
+
+<section class="section">
+  <h2>六、测试账号与完整成交案例验证</h2>
+  <p>演示团队已预置管理员与测试成员两个账号，可直接在「团队成员」中查看；成交闭环已在真实浏览器界面逐项跑通。</p>
+  <table>
+    <tr><th>账号</th><th>身份标识</th><th>角色</th><th>权限</th></tr>
+    <tr><td>管理员</td><td>demo-admin-user</td><td>管理员（admin）</td><td>完整权限，含团队与数据管理</td></tr>
+    <tr><td>测试账号</td><td>demo-test-user</td><td>成员（member）</td><td>房源、客户、带看、成交等业务操作</td></tr>
+  </table>
+  <p>演示团队邀请码：<b>QJ-DEMO-2026</b>。登录方式为手机号 / 邮箱验证码或微信授权，登录后用邀请码加入团队。</p>
+  <h3>成交案例验证</h3>
+  <table>
+    <tr><th>步骤</th><th>操作与结果</th></tr>
+    <tr><td>1</td><td>选定在售房源 H1001（平房新城 2室1厅）与客户 C2001（黄娜）</td></tr>
+    <tr><td>2</td><td>界面新增成交单 D4015：成交价 520 万，佣金比例 2%</td></tr>
+    <tr><td>3</td><td>佣金自动计算 10.4 万，与 520 × 2% 口径一致</td></tr>
+    <tr><td>4</td><td>节点依次推进：已签约 → 贷款中 → 已过户 → 交付中 → 已完成</td></tr>
+    <tr><td>5</td><td>完成时房源与客户自动置为「已成交」</td></tr>
+    <tr><td>6</td><td>数据报表同步更新，累计佣金显示 64.97 万</td></tr>
+  </table>
+  <p><b>验证结论：功能正常。</b>成交创建、节点推进、佣金计算、状态联动、报表统计五项结果全部一致。</p>
+</section>
+
+<section class="section">
+  <h2>七、邀请码登录 · 四角色独立邀请码</h2>
+  <p>登录页新增「邀请码登录」方式，与手机号 / 邮箱验证码、微信登录并行。输入或点选下列角色邀请码即可进入演示团队，无需等待短信验证码；四个角色共用同一团队数据，改动实时同步。</p>
+  <table>
+    <tr><th>角色</th><th>邀请码</th><th>权限范围</th></tr>
+    <tr><td>系统管理员</td><td><b>QJ-ADMIN-2026</b></td><td>全部权限 · 组织、角色与配置管理</td></tr>
+    <tr><td>店长</td><td><b>QJ-MANAGER-2026</b></td><td>门店管理 · 价格审批与业绩审核</td></tr>
+    <tr><td>经纪人</td><td><b>QJ-AGENT-2026</b></td><td>业务操作 · 房源、客户、带看、成交</td></tr>
+    <tr><td>区域经理</td><td><b>QJ-REGION-2026</b></td><td>区域经营 · 多店汇总与数据分析</td></tr>
+  </table>
+  <p><b>验证结果：</b>四个邀请码均已在真实浏览器中登录成功，并显示对应角色；无效邀请码自动拒绝。邀请码登录使用演示团队共享数据，云端已加载 100 套房源、100 位客户、120 条带看与 14 笔成交。</p>
+</section>
+
+<section class="section">
+  <div class="access">
+    <h2>八、访问方式</h2>
+    <p>手机微信或浏览器直接打开同一链接，选择「邀请码登录」输入上表邀请码，或使用手机号验证码 / 微信登录：</p>
+    <p><a href="https://qiju-crm.app.workbuddy.host/?sharecode=VT26Y77H3W">https://qiju-crm.app.workbuddy.host/?sharecode=VT26Y77H3W</a></p>
+    <p>演示团队邀请码：<b>QJ-DEMO-2026</b>。手机号 / 微信登录后可用该邀请码加入团队；邀请码登录后无需此步骤。</p>
+    <p>代码仓库：https://github.com/chriswei1988/CRM-hy4-flash</p>
+  </div>
+  <p class="footer-note">说明：验证码登录与微信授权涉及真实短信与微信平台，需由使用者在线上域名实测；本环境无法代为登录验证。邀请码登录不依赖短信 / 微信平台，可直接实测。</p>
+</section>
+
+</body>
+</html>

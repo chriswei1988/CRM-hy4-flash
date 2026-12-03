@@ -1,0 +1,39 @@
+<Slide style={{ width: '1280px', height: '720px', background: '#FFFFFF', padding: '60px', fontFamily: 'Microsoft YaHei' }}>
+  <Box style={{ flexDirection: 'column', gap: 16 }}>
+    <Text style={{ fontSize: 34, fontWeight: 'bold', color: '#253649' }}>从线索到成交的业务闭环</Text>
+    <Box style={{ height: 1, background: '#B5C4DF' }} />
+  </Box>
+  <Box style={{ marginTop: 32, flexDirection: 'column', gap: 24 }}>
+    <svg width={1160} height={330} viewBox='0 0 1160 330'>
+      <rect x='0' y='10' width='250' height='180' rx='8' fill='#E8ECEF' stroke='#E0E3E6' />
+      <text x='125' y='46' text-anchor='middle' fill='#5A7CB7' font-size='14' font-weight='bold'>PHASE 01</text>
+      <text x='125' y='86' text-anchor='middle' fill='#253649' font-size='22' font-weight='bold'>房源准备</text>
+      <text x='125' y='122' text-anchor='middle' fill='#3B4A5B' font-size='15'>业主委托 · 房源录入</text>
+      <text x='125' y='150' text-anchor='middle' fill='#3B4A5B' font-size='15'>图片 / 价格 / 产权校验</text>
+      <rect x='303' y='10' width='250' height='180' rx='8' fill='#E8ECEF' stroke='#E0E3E6' />
+      <text x='428' y='46' text-anchor='middle' fill='#5A7CB7' font-size='14' font-weight='bold'>PHASE 02</text>
+      <text x='428' y='86' text-anchor='middle' fill='#253649' font-size='22' font-weight='bold'>客户匹配</text>
+      <text x='428' y='122' text-anchor='middle' fill='#3B4A5B' font-size='15'>客户建档 · 预算偏好</text>
+      <text x='428' y='150' text-anchor='middle' fill='#3B4A5B' font-size='15'>系统智能推荐房源</text>
+      <rect x='606' y='10' width='250' height='180' rx='8' fill='#E8ECEF' stroke='#E0E3E6' />
+      <text x='731' y='46' text-anchor='middle' fill='#5A7CB7' font-size='14' font-weight='bold'>PHASE 03</text>
+      <text x='731' y='86' text-anchor='middle' fill='#253649' font-size='22' font-weight='bold'>带看推进</text>
+      <text x='731' y='122' text-anchor='middle' fill='#3B4A5B' font-size='15'>预约排期 · 冲突校验</text>
+      <text x='731' y='150' text-anchor='middle' fill='#3B4A5B' font-size='15'>反馈评分 · 跟进留痕</text>
+      <rect x='909' y='10' width='250' height='180' rx='8' fill='#E8ECEF' stroke='#E0E3E6' />
+      <text x='1034' y='46' text-anchor='middle' fill='#5A7CB7' font-size='14' font-weight='bold'>PHASE 04</text>
+      <text x='1034' y='86' text-anchor='middle' fill='#253649' font-size='22' font-weight='bold'>成交结算</text>
+      <text x='1034' y='122' text-anchor='middle' fill='#3B4A5B' font-size='15'>节点推进 · 佣金计算</text>
+      <text x='1034' y='150' text-anchor='middle' fill='#3B4A5B' font-size='15'>业绩报表 · 复盘</text>
+      <path d='M250 100 H303' stroke='#5A7CB7' stroke-width='2' fill='none' marker-end='url(#ar)' />
+      <path d='M553 100 H606' stroke='#5A7CB7' stroke-width='2' fill='none' marker-end='url(#ar)' />
+      <path d='M856 100 H909' stroke='#5A7CB7' stroke-width='2' fill='none' marker-end='url(#ar)' />
+      <defs><marker id='ar' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='6' markerHeight='6' orient='auto'><path d='M0 0 L10 5 L0 10 z' fill='#5A7CB7' /></marker></defs>
+      <rect x='0' y='228' width='1160' height='76' rx='8' fill='#5A7CB7' />
+      <text x='580' y='258' text-anchor='middle' fill='#FFFFFF' font-size='17' font-weight='bold'>系统卡点：房源状态校验 · 客户预算校验 · 带看档期冲突校验 · 成交节点与佣金自动计算</text>
+      <text x='580' y='286' text-anchor='middle' fill='#FFFFFF' font-size='15'>每个阶段的操作都会自动留痕，形成跟进记录与工作台动态</text>
+    </svg>
+  </Box>
+  <Text style={{ position: 'absolute', left: 60, top: 672, fontSize: 14, color: '#87909B' }}>栖居二手房 CRM · 业务闭环</Text>
+  <Text style={{ position: 'absolute', right: 60, top: 672, fontSize: 14, color: '#87909B' }}>04 / 15</Text>
+</Slide>

@@ -1,0 +1,28 @@
+<Slide style={{ width: '1280px', height: '720px', background: '#FFFFFF', padding: '60px', fontFamily: 'Microsoft YaHei' }}>
+  <Box style={{ flexDirection: 'column', gap: 16 }}>
+    <Text style={{ fontSize: 34, fontWeight: 'bold', color: '#253649' }}>PRD 关键规则：可校验、可追溯、可协同</Text>
+    <Box style={{ height: 1, background: '#B5C4DF' }} />
+  </Box>
+  <Box style={{ marginTop: 28, height: 460 }}>
+    <Table
+      style={{ width: '100%', height: '100%' }}
+      defaultTextStyle={{ fontSize: 16, color: '#3B4A5B', textAlign: 'left' }}
+      defaultCellStyle={{ border: { left: { width: 1, color: '#E0E3E6' }, right: { width: 1, color: '#E0E3E6' }, top: { width: 1, color: '#E0E3E6' }, bottom: { width: 1, color: '#E0E3E6' } } }}
+      cells={[
+        [
+          { text: '规则域', textStyle: { bold: true, color: '#FFFFFF' }, cellStyle: { background: { color: '#171F2E' } } },
+          { text: '具体要求', textStyle: { bold: true, color: '#FFFFFF' }, cellStyle: { background: { color: '#171F2E' } } },
+          { text: '验收口径', textStyle: { bold: true, color: '#FFFFFF' }, cellStyle: { background: { color: '#171F2E' } } },
+        ],
+        ['表单校验', '必填项、数字范围、手机号格式、楼层与总楼层、预算上下限', '非法输入就地提示，无法保存'],
+        ['列表操作', '10/20/50 分页、表头排序、多条件筛选、批量改状态与删除', '100+100 数据下操作流畅，结果可核对'],
+        ['成交与佣金', '成交节点推进、佣金比例与金额自动计算、成交回写房源状态', '同一成交单佣金口径前后一致'],
+        ['权限隔离', '团队工作区 + 行级安全策略，非成员无法读取或修改', '跨团队访问被数据库层拒绝'],
+        ['字段级冲突', '按字段版本比对，不同字段自动合并，同字段弹窗裁决', '双方改动不丢失，冲突有明确处理人'],
+        ['同步机制', '只传变化字段，rev 递增；其他设备自动拉取', '两台设备改动可互见'],
+      ]}
+    />
+  </Box>
+  <Text style={{ position: 'absolute', left: 60, top: 672, fontSize: 14, color: '#87909B' }}>栖居二手房 CRM · PRD 关键规则</Text>
+  <Text style={{ position: 'absolute', right: 60, top: 672, fontSize: 14, color: '#87909B' }}>10 / 15</Text>
+</Slide>

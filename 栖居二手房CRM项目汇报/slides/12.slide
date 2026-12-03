@@ -1,0 +1,26 @@
+<Slide style={{ width: '1280px', height: '720px', background: '#FFFFFF', padding: '60px', fontFamily: 'Microsoft YaHei' }}>
+  <Box style={{ flexDirection: 'column', gap: 16 }}>
+    <Text style={{ fontSize: 34, fontWeight: 'bold', color: '#253649' }}>真实系统页面：房源、客户与报表</Text>
+    <Box style={{ height: 1, background: '#B5C4DF' }} />
+  </Box>
+  <Box style={{ marginTop: 24, flexDirection: 'row', gap: 28, alignItems: 'flex-start' }}>
+    <Box style={{ width: 700, flexDirection: 'column', gap: 10 }}>
+      <Box style={{ height: 360, borderRadius: 8, border: '1px solid #E0E3E6', overflow: 'hidden' }}>
+        <Image src="assets/shot_houses.png" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
+      </Box>
+      <Text style={{ fontSize: 16, color: '#87909B', lineHeight: 1.5 }}>房源管理：分页、排序、高级筛选、批量改状态与智能匹配。</Text>
+    </Box>
+    <Box style={{ flex: 1, flexDirection: 'column', gap: 16 }}>
+      <Box style={{ height: 174, borderRadius: 8, border: '1px solid #E0E3E6', overflow: 'hidden' }}>
+        <Image src="assets/shot_clients.png" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
+      </Box>
+      <Text style={{ fontSize: 16, color: '#87909B', lineHeight: 1.5 }}>客户管理：列表 / 看板切换，阶段流转与跟进记录。</Text>
+      <Box style={{ height: 174, borderRadius: 8, border: '1px solid #E0E3E6', overflow: 'hidden' }}>
+        <Image src="assets/shot_reports.png" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
+      </Box>
+      <Text style={{ fontSize: 16, color: '#87909B', lineHeight: 1.5 }}>数据报表：成交与佣金统计，支持 CSV 导出。</Text>
+    </Box>
+  </Box>
+  <Text style={{ position: 'absolute', left: 60, top: 672, fontSize: 14, color: '#87909B' }}>栖居二手房 CRM · 真实页面截图</Text>
+  <Text style={{ position: 'absolute', right: 60, top: 672, fontSize: 14, color: '#87909B' }}>12 / 15</Text>
+</Slide>

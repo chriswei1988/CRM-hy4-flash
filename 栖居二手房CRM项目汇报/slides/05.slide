@@ -1,0 +1,52 @@
+<Slide style={{ width: '1280px', height: '720px', background: '#FFFFFF', padding: '60px', fontFamily: 'Microsoft YaHei' }}>
+  <Box style={{ flexDirection: 'column', gap: 16 }}>
+    <Text style={{ fontSize: 34, fontWeight: 'bold', color: '#253649' }}>顶层数据流图：谁向系统输入，系统向谁输出</Text>
+    <Box style={{ height: 1, background: '#B5C4DF' }} />
+  </Box>
+  <Box style={{ marginTop: 24 }}>
+    <svg width={1160} height={430} viewBox='0 0 1160 430'>
+      <rect x='20' y='80' width='190' height='74' rx='8' fill='#E8ECEF' stroke='#B5C4DF' />
+      <text x='115' y='108' text-anchor='middle' fill='#253649' font-size='16' font-weight='bold'>房源业主</text>
+      <text x='115' y='134' text-anchor='middle' fill='#3B4A5B' font-size='13'>房源信息来源</text>
+      <rect x='20' y='300' width='190' height='74' rx='8' fill='#E8ECEF' stroke='#B5C4DF' />
+      <text x='115' y='328' text-anchor='middle' fill='#253649' font-size='16' font-weight='bold'>购房客户</text>
+      <text x='115' y='354' text-anchor='middle' fill='#3B4A5B' font-size='13'>需求与偏好来源</text>
+      <rect x='410' y='110' width='340' height='220' rx='12' fill='#FFFFFF' stroke='#5A7CB7' strokeWidth='2' />
+      <text x='580' y='150' text-anchor='middle' fill='#253649' font-size='22' font-weight='bold'>栖居二手房 CRM</text>
+      <text x='580' y='186' text-anchor='middle' fill='#3B4A5B' font-size='14'>房源 · 客户 · 带看 · 成交 · 报表</text>
+      <text x='580' y='214' text-anchor='middle' fill='#3B4A5B' font-size='14'>权限隔离 · 字段级冲突处理</text>
+      <rect x='446' y='244' width='268' height='52' rx='6' fill='#E8F5F0' stroke='#047857' />
+      <text x='580' y='276' text-anchor='middle' fill='#047857' font-size='14' font-weight='bold'>6 类业务数据统一存储</text>
+      <rect x='950' y='80' width='190' height='74' rx='8' fill='#E8ECEF' stroke='#B5C4DF' />
+      <text x='1045' y='108' text-anchor='middle' fill='#253649' font-size='16' font-weight='bold'>经纪人 / 店长</text>
+      <text x='1045' y='134' text-anchor='middle' fill='#3B4A5B' font-size='13'>操作者与管理者的</text>
+      <rect x='950' y='300' width='190' height='74' rx='8' fill='#F1EAFD' stroke='#8B5CF6' />
+      <text x='1045' y='328' text-anchor='middle' fill='#253649' font-size='16' font-weight='bold'>云端协同服务</text>
+      <text x='1045' y='354' text-anchor='middle' fill='#3B4A5B' font-size='13'>身份 · 团队 · 版本</text>
+      <path d='M210 117 C300 117 330 150 410 160' stroke='#5A7CB7' strokeWidth='2' fill='none' markerEnd='url(#ar2)' />
+      <text x='300' y='128' text-anchor='middle' fill='#425C86' font-size='13'>委托 / 价格</text>
+      <path d='M410 200 C330 200 300 135 210 125' stroke='#047857' strokeWidth='2' fill='none' markerEnd='url(#ag2)' />
+      <text x='300' y='196' text-anchor='middle' fill='#047857' font-size='13'>房源发布</text>
+      <path d='M210 337 C300 337 330 288 410 276' stroke='#5A7CB7' strokeWidth='2' fill='none' markerEnd='url(#ar2)' />
+      <text x='300' y='328' text-anchor='middle' fill='#425C86' font-size='13'>需求 / 预算</text>
+      <path d='M410 260 C330 260 300 330 210 344' stroke='#047857' strokeWidth='2' fill='none' markerEnd='url(#ag2)' />
+      <text x='300' y='282' text-anchor='middle' fill='#047857' font-size='13'>匹配与带看</text>
+      <path d='M950 117 C860 117 820 150 750 160' stroke='#5A7CB7' strokeWidth='2' fill='none' markerEnd='url(#ar2)' />
+      <text x='860' y='128' text-anchor='middle' fill='#425C86' font-size='13'>录入 / 跟进</text>
+      <path d='M750 260 C820 260 860 130 950 125' stroke='#047857' strokeWidth='2' fill='none' markerEnd='url(#ag2)' />
+      <text x='860' y='202' text-anchor='middle' fill='#047857' font-size='13'>待办 / 报表</text>
+      <path d='M750 290 C820 290 860 330 950 337' stroke='#8B5CF6' strokeWidth='2' fill='none' markerEnd='url(#ap2)' />
+      <text x='860' y='300' text-anchor='middle' fill='#425C86' font-size='13'>变更字段 + 基线版本</text>
+      <path d='M950 350 C860 350 820 290 750 278' stroke='#8B5CF6' strokeWidth='2' fill='none' markerEnd='url(#ap2)' />
+      <text x='860' y='356' text-anchor='middle' fill='#425C86' font-size='13'>团队数据 / 冲突明细</text>
+      <defs>
+        <marker id='ar2' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='6' markerHeight='6' orient='auto'><path d='M0 0 L10 5 L0 10 z' fill='#5A7CB7' /></marker>
+        <marker id='ag2' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='6' markerHeight='6' orient='auto'><path d='M0 0 L10 5 L0 10 z' fill='#047857' /></marker>
+        <marker id='ap2' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='6' markerHeight='6' orient='auto'><path d='M0 0 L10 5 L0 10 z' fill='#8B5CF6' /></marker>
+      </defs>
+    </svg>
+  </Box>
+  <Text style={{ fontSize: 18, color: '#425C86', fontWeight: 'bold', lineHeight: 1.6 }}>结论：业务数据来自业主与客户，操作由经纪人产生，所有结果汇入统一数据层，再经云端服务分发到其他设备。</Text>
+  <Text style={{ position: 'absolute', left: 60, top: 672, fontSize: 14, color: '#87909B' }}>栖居二手房 CRM · 数据流程图</Text>
+  <Text style={{ position: 'absolute', right: 60, top: 672, fontSize: 14, color: '#87909B' }}>05 / 15</Text>
+</Slide>

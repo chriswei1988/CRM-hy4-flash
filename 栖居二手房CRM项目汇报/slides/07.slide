@@ -1,0 +1,50 @@
+<Slide style={{ width: '1280px', height: '720px', background: '#FFFFFF', padding: '60px', fontFamily: 'Microsoft YaHei' }}>
+  <Box style={{ flexDirection: 'column', gap: 16 }}>
+    <Text style={{ fontSize: 34, fontWeight: 'bold', color: '#253649' }}>需求流程图：从业务痛点到可验收页面</Text>
+    <Box style={{ height: 1, background: '#B5C4DF' }} />
+  </Box>
+  <Box style={{ marginTop: 28, flexDirection: 'row', gap: 32, alignItems: 'flex-start' }}>
+    <Box style={{ width: 700, flexDirection: 'column' }}>
+      <svg width={700} height={330} viewBox='0 0 700 330'>
+        <rect x='0' y='10' width='124' height='94' rx='7' fill='#E8ECEF' stroke='#E0E3E6' />
+        <text x='62' y='38' text-anchor='middle' fill='#5A7CB7' font-size='13' font-weight='bold'>STEP 1</text>
+        <text x='62' y='66' text-anchor='middle' fill='#253649' font-size='16' font-weight='bold'>业务痛点</text>
+        <text x='62' y='88' text-anchor='middle' fill='#3B4A5B' font-size='12'>分散表格</text>
+        <rect x='144' y='10' width='124' height='94' rx='7' fill='#E8ECEF' stroke='#E0E3E6' />
+        <text x='206' y='38' text-anchor='middle' fill='#5A7CB7' font-size='13' font-weight='bold'>STEP 2</text>
+        <text x='206' y='66' text-anchor='middle' fill='#253649' font-size='16' font-weight='bold'>需求拆解</text>
+        <text x='206' y='88' text-anchor='middle' fill='#3B4A5B' font-size='12'>角色与场景</text>
+        <rect x='288' y='10' width='124' height='94' rx='7' fill='#E8ECEF' stroke='#E0E3E6' />
+        <text x='350' y='38' text-anchor='middle' fill='#5A7CB7' font-size='13' font-weight='bold'>STEP 3</text>
+        <text x='350' y='66' text-anchor='middle' fill='#253649' font-size='16' font-weight='bold'>功能编号</text>
+        <text x='350' y='88' text-anchor='middle' fill='#3B4A5B' font-size='12'>PRD 模块号</text>
+        <rect x='432' y='10' width='124' height='94' rx='7' fill='#E8ECEF' stroke='#E0E3E6' />
+        <text x='494' y='38' text-anchor='middle' fill='#5A7CB7' font-size='13' font-weight='bold'>STEP 4</text>
+        <text x='494' y='66' text-anchor='middle' fill='#253649' font-size='16' font-weight='bold'>原型页面</text>
+        <text x='494' y='88' text-anchor='middle' fill='#3B4A5B' font-size='12'>可点击走查</text>
+        <rect x='576' y='10' width='124' height='94' rx='7' fill='#E8ECEF' stroke='#E0E3E6' />
+        <text x='638' y='38' text-anchor='middle' fill='#5A7CB7' font-size='13' font-weight='bold'>STEP 5</text>
+        <text x='638' y='66' text-anchor='middle' fill='#253649' font-size='16' font-weight='bold'>验收用例</text>
+        <text x='638' y='88' text-anchor='middle' fill='#3B4A5B' font-size='12'>规则与口径</text>
+        <path d='M124 56 H144' stroke='#5A7CB7' strokeWidth='2' fill='none' markerEnd='url(#ar3)' />
+        <path d='M268 56 H288' stroke='#5A7CB7' strokeWidth='2' fill='none' markerEnd='url(#ar3)' />
+        <path d='M412 56 H432' stroke='#5A7CB7' strokeWidth='2' fill='none' markerEnd='url(#ar3)' />
+        <path d='M556 56 H576' stroke='#5A7CB7' strokeWidth='2' fill='none' markerEnd='url(#ar3)' />
+        <rect x='0' y='148' width='700' height='158' rx='8' fill='#E8ECEF' stroke='#E0E3E6' />
+        <text x='24' y='180' fill='#253649' font-size='16' font-weight='bold'>主业务泳道：8 阶段 × 5 角色</text>
+        <text x='24' y='212' fill='#3B4A5B' font-size='14'>房源登记 → 客户接洽 → 智能匹配 → 带看预约 → 带看反馈 → 签约 → 佣金 → 报表</text>
+        <text x='24' y='242' fill='#3B4A5B' font-size='14'>参与角色：经纪人 / 店长 / 业主 / 客户 / 系统自动动作</text>
+        <text x='24' y='278' fill='#425C86' font-size='14' font-weight='bold'>每个阶段均标注系统卡点，并与 PRD 功能编号一一对应</text>
+        <defs><marker id='ar3' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='6' markerHeight='6' orient='auto'><path d='M0 0 L10 5 L0 10 z' fill='#5A7CB7' /></marker></defs>
+      </svg>
+    </Box>
+    <Box style={{ width: 428, flexDirection: 'column', gap: 12 }}>
+      <Box style={{ height: 300, borderRadius: 8, border: '1px solid #E0E3E6', overflow: 'hidden' }}>
+        <Image src="assets/shot_flows.png" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
+      </Box>
+      <Text style={{ fontSize: 16, color: '#87909B', lineHeight: 1.5 }}>真实页面：业务流程图，含泳道图、状态机、带看预约与佣金流程。</Text>
+    </Box>
+  </Box>
+  <Text style={{ position: 'absolute', left: 60, top: 672, fontSize: 14, color: '#87909B' }}>栖居二手房 CRM · 需求流程图</Text>
+  <Text style={{ position: 'absolute', right: 60, top: 672, fontSize: 14, color: '#87909B' }}>07 / 15</Text>
+</Slide>

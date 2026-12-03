@@ -1,0 +1,22 @@
+<Slide style={{ width: '1280px', height: '720px', background: '#FFFFFF', padding: '60px', fontFamily: 'Microsoft YaHei' }}>
+  <Box style={{ flexDirection: 'column', gap: 16 }}>
+    <Text style={{ fontSize: 34, fontWeight: 'bold', color: '#253649' }}>数据流向已落到可执行页面</Text>
+    <Box style={{ height: 1, background: '#B5C4DF' }} />
+  </Box>
+  <Box style={{ marginTop: 28, flexDirection: 'row', gap: 36, alignItems: 'flex-start' }}>
+    <Box style={{ width: 700, height: 430, borderRadius: 8, border: '1px solid #E0E3E6', overflow: 'hidden' }}>
+      <Image src="assets/shot_dataflow.png" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
+    </Box>
+    <Box style={{ flex: 1, flexDirection: 'column', gap: 24, paddingTop: 8 }}>
+      <Text style={{ fontSize: 24, fontWeight: 'bold', color: '#253649', lineHeight: 1.4 }}>一张图看清数据的来源、处理与去向</Text>
+      <Box style={{ flexDirection: 'column', gap: 10 }}>
+        <Text style={{ fontSize: 18, color: '#3B4A5B', lineHeight: 1.6 }}><span style={{ fontWeight: 'bold', color: '#425C86' }}>1 · 上下文层</span><br />四类外部实体与系统的数据交换边界明确。</Text>
+        <Text style={{ fontSize: 18, color: '#3B4A5B', lineHeight: 1.6 }}><span style={{ fontWeight: 'bold', color: '#425C86' }}>2 · 业务层</span><br />房源、客户、带看、成交、动态五类数据依次流转。</Text>
+        <Text style={{ fontSize: 18, color: '#3B4A5B', lineHeight: 1.6 }}><span style={{ fontWeight: 'bold', color: '#425C86' }}>3 · 协同层</span><br />字段版本随变更提交，冲突字段保留双方值供裁决。</Text>
+      </Box>
+      <Text style={{ fontSize: 18, color: '#425C86', fontWeight: 'bold', lineHeight: 1.5 }}>结论：数据图与 PRD 使用同一套字段定义，可直接指导开发与验收。</Text>
+    </Box>
+  </Box>
+  <Text style={{ position: 'absolute', left: 60, top: 672, fontSize: 14, color: '#87909B' }}>栖居二手房 CRM · 数据流程图</Text>
+  <Text style={{ position: 'absolute', right: 60, top: 672, fontSize: 14, color: '#87909B' }}>06 / 15</Text>
+</Slide>

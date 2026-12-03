@@ -1,0 +1,20 @@
+<Slide style={{ width: '1280px', height: '720px', background: '#171F2E', padding: '60px', fontFamily: 'Microsoft YaHei' }}>
+  <Box style={{ height: '100%', flexDirection: 'row', gap: 56, alignItems: 'center' }}>
+    <Box style={{ flex: 1, flexDirection: 'column', gap: 22 }}>
+      <Text style={{ fontSize: 18, color: '#5A7CB7', letterSpacing: 3 }}>ACCESS & DELIVERY</Text>
+      <Text style={{ fontSize: 54, fontWeight: 'bold', color: '#FFFFFF', lineHeight: 1.25 }}>手机微信直接打开，<br />团队即刻开始协同</Text>
+      <Text style={{ fontSize: 19, color: '#B5C4DF', lineHeight: 1.6 }}>同一链接可在手机与电脑打开；手机号验证码、微信授权与邀请码三种方式并行，登录后自动载入团队数据。</Text>
+      <Box style={{ flexDirection: 'column', gap: 8, paddingTop: 12, borderTop: '1px solid #87909B' }}>
+        <Text style={{ fontSize: 16, color: '#87909B' }}>在线地址</Text>
+        <Text style={{ fontSize: 18, color: '#FFFFFF', lineHeight: 1.5 }}>qiju-crm.app.workbuddy.host/?sharecode=VT26Y77H3W</Text>
+        <Text style={{ fontSize: 16, color: '#87909B' }}>演示团队：QJ-DEMO-2026 · 角色邀请码见上一页</Text>
+      </Box>
+      <Text style={{ fontSize: 16, color: '#87909B' }}>栖居二手房 CRM</Text>
+    </Box>
+    <Box style={{ width: 330, height: 430, borderRadius: 12, background: '#FFFFFF', padding: 24, flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: 16 }}>
+      <QRCode text='https://qiju-crm.app.workbuddy.host/?sharecode=VT26Y77H3W' width={240} darkColor='#171F2E' lightColor='#FFFFFF' errorCorrectionLevel='Q' />
+      <Text style={{ fontSize: 18, fontWeight: 'bold', color: '#253649', textAlign: 'center' }}>微信扫码进入系统</Text>
+      <Text style={{ fontSize: 15, color: '#87909B', textAlign: 'center' }}>扫码后选择任一登录方式</Text>
+    </Box>
+  </Box>
+</Slide>

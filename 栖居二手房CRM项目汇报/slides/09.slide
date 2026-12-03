@@ -1,0 +1,41 @@
+<Slide style={{ width: '1280px', height: '720px', background: '#FFFFFF', padding: '60px', fontFamily: 'Microsoft YaHei' }}>
+  <Box style={{ height: '100%', flexDirection: 'row', gap: 36 }}>
+    <Box style={{ width: 320, background: '#171F2E', borderRadius: 8, padding: 28, flexDirection: 'column', justifyContent: 'space-between' }}>
+      <Box style={{ flexDirection: 'column', gap: 14 }}>
+        <Text style={{ fontSize: 18, color: '#5A7CB7', letterSpacing: 2 }}>CHAPTER 04</Text>
+        <Text style={{ fontSize: 42, fontWeight: 'bold', color: '#FFFFFF', lineHeight: 1.25 }}>产品需求文档</Text>
+        <Text style={{ fontSize: 18, color: '#B5C4DF', lineHeight: 1.5 }}>PRD v1.2 · 11 章</Text>
+      </Box>
+      <Box style={{ flexDirection: 'column', gap: 10 }}>
+        <Text style={{ fontSize: 16, color: '#87909B' }}>文档作用</Text>
+        <Text style={{ fontSize: 18, color: '#FFFFFF', lineHeight: 1.5 }}>定义功能边界、字段口径、业务规则与验收标准</Text>
+      </Box>
+    </Box>
+    <Box style={{ flex: 1, flexDirection: 'column', gap: 20 }}>
+      <Box style={{ height: 230, borderRadius: 8, border: '1px solid #E0E3E6', overflow: 'hidden' }}>
+        <Image src="assets/shot_prd.png" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
+      </Box>
+      <Box style={{ flexDirection: 'row', gap: 32 }}>
+        <Box style={{ flex: 1, flexDirection: 'column', gap: 9 }}>
+          <Text style={{ fontSize: 17, color: '#3B4A5B', lineHeight: 1.5 }}>01 产品背景与目标</Text>
+          <Text style={{ fontSize: 17, color: '#3B4A5B', lineHeight: 1.5 }}>02 角色与权限矩阵</Text>
+          <Text style={{ fontSize: 17, color: '#3B4A5B', lineHeight: 1.5 }}>03 功能结构</Text>
+          <Text style={{ fontSize: 17, color: '#3B4A5B', lineHeight: 1.5 }}>04 房源管理需求</Text>
+          <Text style={{ fontSize: 17, color: '#3B4A5B', lineHeight: 1.5 }}>05 客户管理需求</Text>
+          <Text style={{ fontSize: 17, color: '#3B4A5B', lineHeight: 1.5 }}>06 带看与成交需求</Text>
+        </Box>
+        <Box style={{ flex: 1, flexDirection: 'column', gap: 9 }}>
+          <Text style={{ fontSize: 17, color: '#3B4A5B', lineHeight: 1.5 }}>07 数据报表需求</Text>
+          <Text style={{ fontSize: 17, color: '#3B4A5B', lineHeight: 1.5 }}>08 数据模型</Text>
+          <Text style={{ fontSize: 17, color: '#3B4A5B', lineHeight: 1.5 }}>09 非功能需求</Text>
+          <Text style={{ fontSize: 17, color: '#3B4A5B', lineHeight: 1.5 }}>10 版本规划与指标</Text>
+          <Text style={{ fontSize: 17, color: '#425C86', fontWeight: 'bold', lineHeight: 1.5 }}>11 云端协同技术方案</Text>
+          <Text style={{ fontSize: 17, color: '#425C86', fontWeight: 'bold', lineHeight: 1.5 }}>　11.1 字段级冲突处理</Text>
+        </Box>
+      </Box>
+      <Text style={{ fontSize: 18, color: '#425C86', fontWeight: 'bold', lineHeight: 1.5 }}>结论：PRD 功能编号与原型界面、流程图节点共用一套编号，可逐页走查验收。</Text>
+    </Box>
+  </Box>
+  <Text style={{ position: 'absolute', left: 60, top: 672, fontSize: 14, color: '#87909B' }}>栖居二手房 CRM · 产品需求文档</Text>
+  <Text style={{ position: 'absolute', right: 60, top: 672, fontSize: 14, color: '#87909B' }}>09 / 15</Text>
+</Slide>

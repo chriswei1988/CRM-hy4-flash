@@ -1,0 +1,42 @@
+<Slide style={{ width: '1280px', height: '720px', background: '#FFFFFF', padding: '60px', fontFamily: 'Microsoft YaHei' }}>
+  <Box style={{ height: '100%', flexDirection: 'row', gap: 40 }}>
+    <Box style={{ width: 350, background: '#171F2E', borderRadius: 8, padding: 32, flexDirection: 'column', justifyContent: 'space-between' }}>
+      <Box style={{ flexDirection: 'column', gap: 16 }}>
+        <Text style={{ fontSize: 18, color: '#5A7CB7', letterSpacing: 2 }}>CHAPTER 01</Text>
+        <Text style={{ fontSize: 44, fontWeight: 'bold', color: '#FFFFFF', lineHeight: 1.25 }}>项目概要</Text>
+        <Text style={{ fontSize: 18, color: '#B5C4DF', lineHeight: 1.5 }}>一套面向二手房中介团队的云端 CRM</Text>
+      </Box>
+      <Box style={{ flexDirection: 'column', gap: 12 }}>
+        <Text style={{ fontSize: 16, color: '#87909B' }}>交付形态</Text>
+        <Text style={{ fontSize: 18, color: '#FFFFFF', lineHeight: 1.5 }}>文档 + 流程图 + 可运行系统</Text>
+      </Box>
+    </Box>
+    <Box style={{ flex: 1, flexDirection: 'column', gap: 24, justifyContent: 'center' }}>
+      <Box style={{ flexDirection: 'column', gap: 10 }}>
+        <Text style={{ fontSize: 24, fontWeight: 'bold', color: '#253649' }}>解决什么</Text>
+        <Text style={{ fontSize: 18, color: '#3B4A5B', lineHeight: 1.6 }}>把房源、客户、带看、成交从分散表格收进同一套系统，让每次跟进可追溯、每笔佣金可核算、每位成员看到同一份数据。</Text>
+      </Box>
+      <Box style={{ flexDirection: 'column', gap: 10 }}>
+        <Text style={{ fontSize: 24, fontWeight: 'bold', color: '#253649' }}>七大模块</Text>
+        <Text style={{ fontSize: 18, color: '#3B4A5B', lineHeight: 1.6 }}>工作台 · 房源管理 · 客户管理 · 带看管理 · 成交管理 · 数据报表 · 系统设置</Text>
+      </Box>
+      <Box style={{ flexDirection: 'row', gap: 24, paddingTop: 16, borderTop: '1px solid #E0E3E6' }}>
+        <Box style={{ flexDirection: 'column', gap: 6 }}>
+          <Text style={{ fontSize: 36, fontWeight: 'bold', color: '#5A7CB7' }}>100+100</Text>
+          <Text style={{ fontSize: 16, color: '#87909B' }}>房源与客户档案</Text>
+        </Box>
+        <Box style={{ flexDirection: 'column', gap: 6 }}>
+          <Text style={{ fontSize: 36, fontWeight: 'bold', color: '#5A7CB7' }}>6 类</Text>
+          <Text style={{ fontSize: 16, color: '#87909B' }}>业务数据云端表</Text>
+        </Box>
+        <Box style={{ flexDirection: 'column', gap: 6 }}>
+          <Text style={{ fontSize: 36, fontWeight: 'bold', color: '#5A7CB7' }}>自动</Text>
+          <Text style={{ fontSize: 16, color: '#87909B' }}>跨设备同步</Text>
+        </Box>
+      </Box>
+      <Text style={{ fontSize: 18, color: '#425C86', fontWeight: 'bold', lineHeight: 1.5 }}>结论：系统已具备真实业务数据规模与多人协同能力，可直接用于门店试运行。</Text>
+    </Box>
+  </Box>
+  <Text style={{ position: 'absolute', left: 60, top: 672, fontSize: 14, color: '#87909B' }}>栖居二手房 CRM · 项目概要</Text>
+  <Text style={{ position: 'absolute', right: 60, top: 672, fontSize: 14, color: '#87909B' }}>03 / 15</Text>
+</Slide>

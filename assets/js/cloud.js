@@ -8,6 +8,13 @@
 const KEYS=['houses','clients','viewings','deals','tasks','activities'];
 const TABLE={houses:'crm_houses',clients:'crm_clients',viewings:'crm_viewings',deals:'crm_deals',tasks:'crm_tasks',activities:'crm_activities'};
 const DEMO_CODE='QJ-DEMO-2026';
+const INVITE_CODES=[
+  {code:'QJ-ADMIN-2026',role:'admin',name:'系统管理员',desc:'全部权限'},
+  {code:'QJ-MANAGER-2026',role:'manager',name:'店长',desc:'门店管理'},
+  {code:'QJ-AGENT-2026',role:'agent',name:'经纪人',desc:'业务操作'},
+  {code:'QJ-REGION-2026',role:'regional',name:'区域经理',desc:'区域经营'}
+];
+const ROLE_NAME={admin:'系统管理员',manager:'店长',agent:'经纪人',regional:'区域经理',member:'成员'};
 
 let cloud=null;
 const S={session:null,uid:'',name:'',code:'',role:'',workspaceName:'',members:[],rev:0,snap:{},baseRevs:{},conflicts:[],ready:false,syncing:false,lastSync:'',pending:null,loginTab:'phone'};
@@ -50,6 +57,12 @@ function injectStyles(){
   .cg-member b{font-size:12.5px;color:#0f172a;display:block}
   .cg-member small{font-size:10.5px;color:#94a3b8}
   .cg-code{font-family:ui-monospace,Menlo,Consolas,monospace;letter-spacing:1.2px;font-weight:800;color:#1d4ed8;background:#eff6ff;border:1px dashed #93c5fd;border-radius:8px;padding:11px;text-align:center;font-size:15px;margin:10px 0}
+  .cg-invites{background:#f8fafc;border:1px solid #eef2f7;border-radius:9px;padding:11px 13px;margin-top:13px}
+  .cg-invites b{display:block;font-size:10.5px;letter-spacing:.6px;color:#94a3b8;margin-bottom:7px}
+  .cg-invite-row{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:5px 0;border-top:1px solid #eef2f7;font-size:11.5px;color:#475569}
+  .cg-invite-row:first-of-type{border-top:0}
+  .cg-invite-row code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:11.5px;font-weight:800;color:#1d4ed8;cursor:pointer}
+  .cg-invite-row code:hover{text-decoration:underline}
   .cg-loading{display:flex;align-items:center;justify-content:center;gap:10px;color:#64748b;font-size:13px;padding:26px 0}
   .cg-spin{width:17px;height:17px;border:2px solid #dbeafe;border-top-color:#2563eb;border-radius:50%;animation:cgspin .8s linear infinite}
   @keyframes cgspin{to{transform:rotate(360deg)}}
@@ -89,14 +102,23 @@ function hideGate(){const el=document.getElementById('cloudGate');if(el)el.style
 function loading(text){gate('<div class="cg-loading"><span class="cg-spin"></span>'+esc(text)+'</div>');}
 
 function loginView(err){
-  const phone=S.loginTab==='phone';
+  const tab=S.loginTab||'phone',phone=tab==='phone',invite=tab==='invite';
+  const tabs='<div class="cg-tabs"><button data-cg="tab" data-tab="phone" class="'+(phone?'on':'')+'">手机号登录</button><button data-cg="tab" data-tab="email" class="'+(tab==='email'?'on':'')+'">邮箱登录</button><button data-cg="tab" data-tab="invite" class="'+(invite?'on':'')+'">邀请码登录</button></div>';
+  const errBox='<div class="cg-err" id="cgErr">'+(err?esc(err):'')+'</div>';
+  if(invite){
+    const rows=INVITE_CODES.map(x=>'<div class="cg-invite-row"><span>'+esc(x.name)+' · '+esc(x.desc)+'</span><code data-cg="fill-invite" data-code="'+x.code+'">'+x.code+'</code></div>').join('');
+    gate('<h2>邀请码登录</h2><p class="sub">输入角色邀请码即可进入演示团队，无需验证码。四个角色看到的数据范围与权限不同。</p>'+
+      tabs+'<div class="cg-field"><label>角色邀请码</label><input id="cgInvite" placeholder="例如：QJ-AGENT-2026" autocomplete="off"></div>'+
+      '<button class="cg-btn" data-cg="invite-login">进入演示团队</button>'+errBox+
+      '<div class="cg-invites"><b>演示邀请码（点击自动填入）</b>'+rows+'</div>'+
+      '<div class="cg-hint">邀请码登录使用演示团队的共享数据，与手机号 / 微信登录的团队成员数据互通，改动同样实时同步。</div>');
+    return;
+  }
   gate('<h2>登录团队工作区</h2><p class="sub">登录后即可与同事共享房源、客户和成交数据，手机与电脑自动同步。</p>'+
-    '<div class="cg-tabs"><button data-cg="tab" data-tab="phone" class="'+(phone?'on':'')+'">手机号登录</button><button data-cg="tab" data-tab="email" class="'+(!phone?'on':'')+'">邮箱登录</button></div>'+
-    '<div class="cg-field"><label>'+(phone?'手机号':'邮箱地址')+'</label><input id="cgAccount" type="'+(phone?'tel':'email')+'" placeholder="'+(phone?'请输入 11 位手机号':'name@example.com')+'" autocomplete="off"></div>'+
+    tabs+'<div class="cg-field"><label>'+(phone?'手机号':'邮箱地址')+'</label><input id="cgAccount" type="'+(phone?'tel':'email')+'" placeholder="'+(phone?'请输入 11 位手机号':'name@example.com')+'" autocomplete="off"></div>'+
     '<div class="cg-field"><label>验证码</label><div class="cg-row"><input id="cgCode" placeholder="请输入验证码" autocomplete="one-time-code"><button class="cg-btn ghost" style="width:106px;margin:0" data-cg="send">获取验证码</button></div></div>'+
     '<button class="cg-btn" data-cg="login">登录 / 注册</button>'+
-    '<button class="cg-btn ghost" data-cg="wechat">使用微信登录</button>'+
-    '<div class="cg-err" id="cgErr">'+(err?esc(err):'')+'</div>'+
+    '<button class="cg-btn ghost" data-cg="wechat">使用微信登录</button>'+errBox+
     '<div class="cg-hint">首次登录会自动创建你的账号。验证码由云平台发送，本系统不保存密码。微信登录在应用发布后可用。</div>');
 }
 function setErr(msg){const el=document.getElementById('cgErr');if(el)el.textContent=msg||'';}
@@ -144,6 +166,26 @@ async function wechatLogin(){
     if(!data||!data.url)throw new Error('未获取到微信登录地址');
     location.assign(data.url);
   }catch(e){setErr(e.message||'微信登录失败');}
+}
+async function inviteLogin(){
+  setErr('');
+  const el=document.getElementById('cgInvite'),code=(el&&el.value.trim().toUpperCase())||'';
+  if(!code){setErr('请输入邀请码');return;}
+  loading('正在校验邀请码…');
+  try{
+    const r=await cloud.database.from('crm_invite_codes').select('code,workspace_code,role,display_name').eq('code',code).eq('active',true).maybeSingle();
+    if(r.error)throw new Error(r.error.message||'邀请码校验失败');
+    const info=r.data;
+    if(!info)throw new Error('邀请码无效或已停用，请核对后重试');
+    const local=INVITE_CODES.find(x=>x.code===code);
+    S.session={user:{id:'invite-'+(info.role||'member'),name:info.display_name||(local&&local.name)||'演示用户'}};
+    S.uid='invite-'+(info.role||'member');
+    S.name=info.display_name||(local&&local.name)||'演示用户';
+    S.role=info.role||'member';
+    S.inviteCode=code;
+    renderUser();
+    await enterWorkspace(info.workspace_code||DEMO_CODE,S.role);
+  }catch(e){loginView(e.message||'邀请码登录失败');}
 }
 
 /* ---------- 团队工作区 ---------- */
@@ -434,11 +476,12 @@ function startPolling(){
 }
 
 /* ---------- 界面辅助 ---------- */
+function roleName(r){return ROLE_NAME[r]||'成员';}
 function renderUser(){
   const chip=document.getElementById('userChip');
   if(chip){
     const initial=(S.name||'U').slice(0,1);
-    chip.innerHTML='<div class="avatar">'+esc(initial)+'</div><div><b>'+esc(S.name)+'</b><small>'+esc(S.workspaceName||'团队工作区')+' · '+(S.role==='admin'?'管理员':'成员')+'</small></div>';
+    chip.innerHTML='<div class="avatar">'+esc(initial)+'</div><div><b>'+esc(S.name)+'</b><small>'+esc(S.workspaceName||'团队工作区')+' · '+esc(roleName(S.role))+'</small></div>';
   }
 }
 function syncInfo(){
@@ -448,7 +491,7 @@ function syncInfo(){
 }
 function displayName(){return S.name||'林晓峰';}
 function teamModal(){
-  const rows=S.members.map(m=>'<div class="cg-member"><span class="av">'+esc((m.display_name||'成').slice(0,1))+'</span><div><b>'+esc(m.display_name||'成员')+'</b><small>'+(m.role==='admin'?'管理员':'成员')+(m.user_id===S.uid?' · 我':'')+'</small></div></div>').join('');
+  const rows=S.members.map(m=>'<div class="cg-member"><span class="av">'+esc((m.display_name||'成').slice(0,1))+'</span><div><b>'+esc(m.display_name||'成员')+'</b><small>'+esc(roleName(m.role))+(m.user_id===S.uid?' · 我':'')+'</small></div></div>').join('');
   const body='<div class="cg-note">团队：<b>'+esc(S.workspaceName)+'</b>　邀请码：<b>'+esc(S.code)+'</b></div>'+
     '<div class="cg-code">'+esc(S.code)+'</div>'+
     '<p class="muted" style="font-size:11.5px;line-height:1.7">把邀请码发给同事，对方登录后选择「加入团队」即可共享数据。所有成员可在同一团队内编辑房源、客户和成交记录，改动约 10 秒内自动同步到其他设备。</p>'+
@@ -502,8 +545,19 @@ async function doSession(session){
   if(r.data&&r.data.workspace_code){await enterWorkspace(r.data.workspace_code,r.data.role||'member');}
   else teamSetupView();
 }
+function loadLocalSdk(){
+  return new Promise(resolve=>{
+    if(window.WorkBuddyCloud&&window.WorkBuddyCloud.createWorkBuddyCloud){resolve();return;}
+    const s=document.createElement('script');
+    s.src='assets/js/workbuddy-cloud-sdk.global.js?v=4';
+    s.onload=()=>resolve();s.onerror=()=>resolve();
+    document.head.appendChild(s);
+    setTimeout(resolve,4000);
+  });
+}
 async function start(){
   injectStyles();
+  await loadLocalSdk();
   if(!window.CLOUD_CONFIG||!window.WorkBuddyCloud||!window.WorkBuddyCloud.createWorkBuddyCloud){
     gate('<h2>云服务暂不可用</h2><p class="sub">云 SDK 未能加载，请检查网络后刷新页面。数据不会被写入本地作为替代。</p>');return;
   }
@@ -547,6 +601,10 @@ document.addEventListener('click',async e=>{
   if(cg){
     const a=cg.dataset.cg;
     if(a==='tab'){S.loginTab=cg.dataset.tab;S.pending=null;loginView();}
+    else if(a==='fill-invite'){
+      const inp=document.getElementById('cgInvite');if(inp){inp.value=cg.dataset.code||'';inp.focus();}setErr('');
+    }
+    else if(a==='invite-login')await inviteLogin();
     else if(a==='send')await sendCode();
     else if(a==='login')await submitLogin();
     else if(a==='wechat')await wechatLogin();

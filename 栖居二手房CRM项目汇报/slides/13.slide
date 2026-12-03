@@ -1,0 +1,80 @@
+<Slide style={{ width: '1280px', height: '720px', background: '#FFFFFF', padding: '60px', fontFamily: 'Microsoft YaHei' }}>
+  <Box style={{ flexDirection: 'column', gap: 16 }}>
+    <Text style={{ fontSize: 34, fontWeight: 'bold', color: '#253649' }}>邀请码登录：四种角色，一键进入对应权限</Text>
+    <Box style={{ height: 1, background: '#B5C4DF' }} />
+  </Box>
+  <Box style={{ marginTop: 28, height: 470, flexDirection: 'row', gap: 28, alignItems: 'stretch' }}>
+    <Box style={{ width: 300, background: '#171F2E', borderRadius: 10, padding: 26, flexDirection: 'column', gap: 20 }}>
+      <Box style={{ flexDirection: 'column', gap: 8 }}>
+        <Text style={{ fontSize: 16, color: '#5A7CB7', letterSpacing: 3 }}>LOGIN FLOW</Text>
+        <Text style={{ fontSize: 28, fontWeight: 'bold', color: '#FFFFFF' }}>登录路径</Text>
+      </Box>
+      <Box style={{ flexDirection: 'column', gap: 16 }}>
+        <Box style={{ flexDirection: 'row', gap: 12, alignItems: 'center' }}>
+          <Box style={{ width: 32, height: 32, borderRadius: 6, background: '#5A7CB7', alignItems: 'center', justifyContent: 'center' }}>
+            <Text style={{ fontSize: 14, fontWeight: 'bold', color: '#FFFFFF' }}>01</Text>
+          </Box>
+          <Box style={{ flexDirection: 'column', gap: 2 }}>
+            <Text style={{ fontSize: 17, fontWeight: 'bold', color: '#FFFFFF' }}>打开登录页</Text>
+            <Text style={{ fontSize: 14, color: '#B5C4DF' }}>手机与电脑入口一致</Text>
+          </Box>
+        </Box>
+        <Box style={{ flexDirection: 'row', gap: 12, alignItems: 'center' }}>
+          <Box style={{ width: 32, height: 32, borderRadius: 6, background: '#5A7CB7', alignItems: 'center', justifyContent: 'center' }}>
+            <Text style={{ fontSize: 14, fontWeight: 'bold', color: '#FFFFFF' }}>02</Text>
+          </Box>
+          <Box style={{ flexDirection: 'column', gap: 2 }}>
+            <Text style={{ fontSize: 17, fontWeight: 'bold', color: '#FFFFFF' }}>选择邀请码登录</Text>
+            <Text style={{ fontSize: 14, color: '#B5C4DF' }}>与验证码 / 微信并行</Text>
+          </Box>
+        </Box>
+        <Box style={{ flexDirection: 'row', gap: 12, alignItems: 'center' }}>
+          <Box style={{ width: 32, height: 32, borderRadius: 6, background: '#5A7CB7', alignItems: 'center', justifyContent: 'center' }}>
+            <Text style={{ fontSize: 14, fontWeight: 'bold', color: '#FFFFFF' }}>03</Text>
+          </Box>
+          <Box style={{ flexDirection: 'column', gap: 2 }}>
+            <Text style={{ fontSize: 17, fontWeight: 'bold', color: '#FFFFFF' }}>输入角色邀请码</Text>
+            <Text style={{ fontSize: 14, color: '#B5C4DF' }}>点选或手动输入</Text>
+          </Box>
+        </Box>
+        <Box style={{ flexDirection: 'row', gap: 12, alignItems: 'center' }}>
+          <Box style={{ width: 32, height: 32, borderRadius: 6, background: '#047857', alignItems: 'center', justifyContent: 'center' }}>
+            <Text style={{ fontSize: 14, fontWeight: 'bold', color: '#FFFFFF' }}>04</Text>
+          </Box>
+          <Box style={{ flexDirection: 'column', gap: 2 }}>
+            <Text style={{ fontSize: 17, fontWeight: 'bold', color: '#FFFFFF' }}>进入演示团队</Text>
+            <Text style={{ fontSize: 14, color: '#B5C4DF' }}>自动带入角色与权限</Text>
+          </Box>
+        </Box>
+      </Box>
+      <Text style={{ fontSize: 14, color: '#87909B', lineHeight: 1.6, marginTop: 4 }}>无效邀请码会被拒绝，不会进入工作区。</Text>
+    </Box>
+    <Box style={{ flex: 1, flexDirection: 'column', gap: 14 }}>
+      <Text style={{ fontSize: 18, color: '#425C86', fontWeight: 'bold' }}>四角色独立邀请码 · 权限边界清晰</Text>
+      <Box style={{ height: 320 }}>
+        <Table
+          style={{ width: '100%', height: '100%' }}
+          defaultTextStyle={{ fontSize: 16, color: '#3B4A5B', textAlign: 'left' }}
+          defaultCellStyle={{ border: { left: { width: 1, color: '#E0E3E6' }, right: { width: 1, color: '#E0E3E6' }, top: { width: 1, color: '#E0E3E6' }, bottom: { width: 1, color: '#E0E3E6' } } }}
+          cells={[
+            [
+              { text: '角色', textStyle: { bold: true, color: '#FFFFFF' }, cellStyle: { background: { color: '#171F2E' } } },
+              { text: '邀请码', textStyle: { bold: true, color: '#FFFFFF' }, cellStyle: { background: { color: '#171F2E' } } },
+              { text: '权限范围', textStyle: { bold: true, color: '#FFFFFF' }, cellStyle: { background: { color: '#171F2E' } } },
+            ],
+            ['系统管理员', 'QJ-ADMIN-2026', '全部权限 · 组织与配置'],
+            ['店长', 'QJ-MANAGER-2026', '门店管理 · 审批与业绩'],
+            ['经纪人', 'QJ-AGENT-2026', '业务操作 · 房源客户带看'],
+            ['区域经理', 'QJ-REGION-2026', '区域经营 · 多店汇总'],
+          ]}
+        />
+      </Box>
+      <Box style={{ padding: 16, borderRadius: 8, background: '#E8F5F0', border: '1px solid #047857', flexDirection: 'column', gap: 6 }}>
+        <Text style={{ fontSize: 17, fontWeight: 'bold', color: '#047857' }}>已实测：四个邀请码均可登录，无效邀请码自动拒绝</Text>
+        <Text style={{ fontSize: 15, color: '#3B4A5B' }}>邀请码登录与手机号验证码、微信授权并行，不改变原有登录入口。</Text>
+      </Box>
+    </Box>
+  </Box>
+  <Text style={{ position: 'absolute', left: 60, top: 672, fontSize: 14, color: '#87909B' }}>栖居二手房 CRM · 邀请码登录</Text>
+  <Text style={{ position: 'absolute', right: 60, top: 672, fontSize: 14, color: '#87909B' }}>13 / 15</Text>
+</Slide>

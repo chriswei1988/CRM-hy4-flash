@@ -1,0 +1,73 @@
+<Slide style={{ width: '1280px', height: '720px', background: '#FFFFFF', padding: '60px', fontFamily: 'Microsoft YaHei' }}>
+  <Box style={{ flexDirection: 'column', gap: 16 }}>
+    <Text style={{ fontSize: 34, fontWeight: 'bold', color: '#253649' }}>测试账号与成交闭环：从登录到报表已跑通</Text>
+    <Box style={{ height: 1, background: '#B5C4DF' }} />
+  </Box>
+  <Box style={{ marginTop: 28, height: 520, flexDirection: 'row', gap: 28, alignItems: 'stretch' }}>
+    <Box style={{ width: 350, background: '#E8ECEF', borderRadius: 10, padding: 24, flexDirection: 'column', gap: 16 }}>
+      <Box style={{ flexDirection: 'column', gap: 6 }}>
+        <Text style={{ fontSize: 22, fontWeight: 'bold', color: '#253649' }}>测试账号</Text>
+        <Text style={{ fontSize: 14, color: '#425C86' }}>演示团队 QJ-DEMO-2026</Text>
+      </Box>
+      <Box style={{ background: '#FFFFFF', borderRadius: 8, padding: 16, flexDirection: 'column', gap: 8, border: '1px solid #E0E3E6' }}>
+        <Text style={{ fontSize: 17, fontWeight: 'bold', color: '#5A7CB7' }}>管理员 · Admin</Text>
+        <Text style={{ fontSize: 15, color: '#3B4A5B' }}>显示名称：管理员</Text>
+        <Text style={{ fontSize: 15, color: '#3B4A5B' }}>身份标识：demo-admin-user</Text>
+        <Text style={{ fontSize: 15, color: '#3B4A5B' }}>角色：管理员（完整权限）</Text>
+      </Box>
+      <Box style={{ background: '#FFFFFF', borderRadius: 8, padding: 16, flexDirection: 'column', gap: 8, border: '1px solid #E0E3E6' }}>
+        <Text style={{ fontSize: 17, fontWeight: 'bold', color: '#5A7CB7' }}>测试成员 · Member</Text>
+        <Text style={{ fontSize: 15, color: '#3B4A5B' }}>显示名称：测试账号</Text>
+        <Text style={{ fontSize: 15, color: '#3B4A5B' }}>身份标识：demo-test-user</Text>
+        <Text style={{ fontSize: 15, color: '#3B4A5B' }}>角色：成员（业务操作权限）</Text>
+      </Box>
+      <Text style={{ fontSize: 14, color: '#425C86', lineHeight: 1.6, paddingTop: 8, borderTop: '1px solid #B5C4DF' }}>登录：手机号验证码 / 微信授权 / 邀请码，再用演示团队邀请码加入。</Text>
+    </Box>
+    <Box style={{ flex: 1, background: '#FFFFFF', borderRadius: 10, padding: 24, flexDirection: 'column', gap: 14, border: '1px solid #E0E3E6' }}>
+      <Box style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' }}>
+        <Text style={{ fontSize: 22, fontWeight: 'bold', color: '#253649' }}>完整成交案例 · 验证通过</Text>
+        <Box style={{ paddingLeft: 12, paddingRight: 12, paddingTop: 6, paddingBottom: 6, borderRadius: 999, background: '#E8F5F0' }}>
+          <Text style={{ fontSize: 14, fontWeight: 'bold', color: '#047857' }}>五项一致</Text>
+        </Box>
+      </Box>
+      <Box style={{ padding: 12, borderRadius: 8, background: '#E8ECEF' }}>
+        <Text style={{ fontSize: 16, fontWeight: 'bold', color: '#425C86' }}>测试路径：在售房源 H1001 + 客户 C2001 → 成交单 D4015</Text>
+      </Box>
+      <Box style={{ flex: 1, flexDirection: 'row', gap: 14 }}>
+        <Box style={{ flex: 1, flexDirection: 'column', gap: 12 }}>
+          <Box style={{ flex: 1, background: '#E8ECEF', borderRadius: 8, padding: 14, flexDirection: 'column', gap: 6 }}>
+            <Text style={{ fontSize: 15, fontWeight: 'bold', color: '#5A7CB7' }}>01 · 选定对象</Text>
+            <Text style={{ fontSize: 15, color: '#3B4A5B', lineHeight: 1.5 }}>H1001 平房新城 2室1厅；C2001 黄娜。</Text>
+          </Box>
+          <Box style={{ flex: 1, background: '#E8ECEF', borderRadius: 8, padding: 14, flexDirection: 'column', gap: 6 }}>
+            <Text style={{ fontSize: 15, fontWeight: 'bold', color: '#5A7CB7' }}>02 · 创建成交</Text>
+            <Text style={{ fontSize: 15, color: '#3B4A5B', lineHeight: 1.5 }}>D4015：成交价 520 万，佣金比例 2%。</Text>
+          </Box>
+          <Box style={{ flex: 1, background: '#E8ECEF', borderRadius: 8, padding: 14, flexDirection: 'column', gap: 6 }}>
+            <Text style={{ fontSize: 15, fontWeight: 'bold', color: '#5A7CB7' }}>03 · 佣金计算</Text>
+            <Text style={{ fontSize: 15, color: '#3B4A5B', lineHeight: 1.5 }}>自动计算 10.4 万，与 520 × 2% 一致。</Text>
+          </Box>
+        </Box>
+        <Box style={{ flex: 1, flexDirection: 'column', gap: 12 }}>
+          <Box style={{ flex: 1, background: '#E8ECEF', borderRadius: 8, padding: 14, flexDirection: 'column', gap: 6 }}>
+            <Text style={{ fontSize: 15, fontWeight: 'bold', color: '#5A7CB7' }}>04 · 节点推进</Text>
+            <Text style={{ fontSize: 15, color: '#3B4A5B', lineHeight: 1.5 }}>已签约 → 贷款中 → 已过户 → 交付中 → 已完成。</Text>
+          </Box>
+          <Box style={{ flex: 1, background: '#E8ECEF', borderRadius: 8, padding: 14, flexDirection: 'column', gap: 6 }}>
+            <Text style={{ fontSize: 15, fontWeight: 'bold', color: '#5A7CB7' }}>05 · 状态回写</Text>
+            <Text style={{ fontSize: 15, color: '#3B4A5B', lineHeight: 1.5 }}>房源与客户均自动置为「已成交」。</Text>
+          </Box>
+          <Box style={{ flex: 1, background: '#E8ECEF', borderRadius: 8, padding: 14, flexDirection: 'column', gap: 6 }}>
+            <Text style={{ fontSize: 15, fontWeight: 'bold', color: '#5A7CB7' }}>06 · 报表同步</Text>
+            <Text style={{ fontSize: 15, color: '#3B4A5B', lineHeight: 1.5 }}>数据报表累计佣金更新为 64.97 万。</Text>
+          </Box>
+        </Box>
+      </Box>
+      <Box style={{ padding: 14, borderRadius: 8, background: '#E8F5F0', border: '1px solid #047857' }}>
+        <Text style={{ fontSize: 16, fontWeight: 'bold', color: '#047857' }}>验证结论：成交创建、节点推进、佣金计算、房源客户联动、报表统计五项全部一致。</Text>
+      </Box>
+    </Box>
+  </Box>
+  <Text style={{ position: 'absolute', left: 60, top: 672, fontSize: 14, color: '#87909B' }}>栖居二手房 CRM · 账号与成交验证</Text>
+  <Text style={{ position: 'absolute', right: 60, top: 672, fontSize: 14, color: '#87909B' }}>14 / 15</Text>
+</Slide>
